@@ -152,6 +152,8 @@ a:hover { color: var(--ink); }
   50% { transform: translate3d(1.8%, -0.6%, 0); opacity: 0.9; }
 }
 
+.hero-photo { display: none; }
+
 .hero-lockup {
   width: min(100%, 38rem);
   text-align: right;
@@ -624,16 +626,42 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 
 @media (max-width: 640px) {
   .site-header { padding: 0.7rem 1rem; align-items: flex-start; flex-direction: column; }
-  .hero {
-    padding: 1.5rem 1.1rem 7.5rem;
-    min-height: calc(100svh - 8.5rem);
-    background-position: 18% 42%;
-  }
   .song-grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 3.3rem; }
   .instruments { width: calc(100% - 1.2rem); }
   .section { width: calc(100% - 1.2rem); }
   dialog.drawer { width: 100%; border-left: 0; }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    overflow: hidden;
+    color: var(--paper);
+    background: #24180f;
+  }
+  .hero::before,
+  .hero::after { display: none; }
+  .hero-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hero-lockup {
+    width: 100%;
+    max-width: none;
+    text-align: left;
+    text-shadow: none;
+    margin-top: -2.75rem;
+    padding: 3.1rem 1.15rem 1.5rem;
+    background: linear-gradient(180deg, rgba(22, 14, 8, 0) 0%, rgba(28, 18, 12, 0.55) 18%, rgba(36, 24, 15, 0.96) 42%, #24180f 100%);
+  }
+  .hero h1 { font-size: 3.15rem; }
+  .instruments { margin-top: 0.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
