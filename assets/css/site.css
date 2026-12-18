@@ -1110,3 +1110,25 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
   .song-card img,
   .landmark { transition: none; }
 }
+
+
+/* Cross-site tab to the BTP Multiverse */
+.site-header nav a.crossnav-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  margin-left: 0.25rem;
+  border: 1px solid var(--brass-light, #d8b878);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f4ead2, #e3d1a8);
+  color: #3a2412;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 235, 0.6), 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.site-header nav a.crossnav-tab:hover,
+.site-header nav a.crossnav-tab:focus-visible { color: #1f1208; background: linear-gradient(180deg, #fbf3e0, #ecdcb4); border-color: #f1d79a; }
+@media (max-width: 640px) {
+  .site-header nav a.crossnav-tab { padding: 0.22rem 0.65rem; margin-left: 0; }
+}
