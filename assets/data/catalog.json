@@ -93,6 +93,19 @@
       "explicit_flag": "notExplicit",
       "page_path": "/songs/mighty-muddy-mississippi/",
       "blurb": "A Missouri tribute to the Mississippi River and to Mark Twain, from a boy with a pencil in a classroom."
+    },
+    {
+      "slug": "heres-to-the-underdog",
+      "title": "Here's To The Underdog",
+      "apple_url": "https://music.apple.com/us/album/heres-to-the-underdog/6840237796?i=6840237797",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/600x600bb.jpg",
+      "artwork_large_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/1000x1000bb.jpg",
+      "release_date": "2026-11-28",
+      "duration_label": "3:40",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/heres-to-the-underdog/",
+      "blurb": "A country anthem for the overlooked, the underestimated, and everyone who keeps fighting against the odds."
     }
   ]
 }

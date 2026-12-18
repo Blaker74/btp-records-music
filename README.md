@@ -27,4 +27,4 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with seven approved songs and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
+The homepage ships with eight approved songs and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
