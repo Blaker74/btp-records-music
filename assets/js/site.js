@@ -49,35 +49,49 @@
     const secondHand = $("hand-second");
     if (!day || !digital) return;
 
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lastDigital = "";
+
     const paint = () => {
-      const now = chicagoParts(new Date());
-      day.textContent = now.weekday;
-      date.textContent = now.date;
-      digital.textContent = now.digital;
+      const dateNow = new Date();
+      const now = chicagoParts(dateNow);
+      const fraction = reduce ? 0 : dateNow.getMilliseconds() / 1000;
+      const second = now.second + fraction;
+      if (now.digital !== lastDigital) {
+        day.textContent = now.weekday;
+        date.textContent = now.date;
+        digital.textContent = now.digital;
+        lastDigital = now.digital;
+      }
       if (hourHand && minuteHand && secondHand) {
-        const secondAngle = now.second * 6;
-        const minuteAngle = now.minute * 6 + now.second * 0.1;
-        const hourAngle = (now.hour % 12) * 30 + now.minute * 0.5;
+        const secondAngle = second * 6;
+        const minuteAngle = now.minute * 6 + second * 0.1;
+        const hourAngle = (now.hour % 12) * 30 + now.minute * 0.5 + second * (0.5 / 60);
         secondHand.setAttribute("transform", `rotate(${secondAngle} 100 100)`);
         minuteHand.setAttribute("transform", `rotate(${minuteAngle} 100 100)`);
         hourHand.setAttribute("transform", `rotate(${hourAngle} 100 100)`);
       }
     };
-    paint();
-    setInterval(paint, 1000);
+
+    const loop = () => {
+      paint();
+      if (!reduce) requestAnimationFrame(loop);
+    };
+    loop();
+    if (reduce) setInterval(paint, 1000);
   }
 
   function wmoIcon(code) {
     const svg = (body) =>
       `<svg class="wx-icon" viewBox="0 0 72 72" aria-hidden="true">${body}</svg>`;
-    if (code === 0) return svg('<circle cx="36" cy="36" r="14" fill="#f0e2bc"/><g stroke="#f0e2bc" stroke-width="3" stroke-linecap="round"><path d="M36 8v8M36 56v8M8 36h8M56 36h8M16 16l6 6M50 50l6 6M56 16l-6 6M22 50l-6 6"/></g>');
-    if (code === 1 || code === 2) return svg('<circle cx="28" cy="30" r="12" fill="#f0e2bc"/><ellipse cx="40" cy="42" rx="18" ry="12" fill="#f4efe6"/>');
-    if (code === 3) return svg('<ellipse cx="36" cy="40" rx="20" ry="12" fill="#f4efe6"/><ellipse cx="26" cy="36" rx="12" ry="10" fill="#f4efe6"/>');
-    if (code === 45 || code === 48) return svg('<ellipse cx="36" cy="40" rx="22" ry="10" fill="#d9d0c2" opacity=".9"/>');
-    if (code >= 51 && code <= 67) return svg('<ellipse cx="36" cy="28" rx="16" ry="10" fill="#e7dfd0"/><g stroke="#8eb4d4" stroke-width="2" stroke-linecap="round"><path d="M24 44v10M36 42v14M48 44v10"/></g>');
-    if (code >= 71 && code <= 77) return svg('<ellipse cx="36" cy="30" rx="16" ry="10" fill="#f4efe6"/><g fill="#f4efe6"><circle cx="26" cy="50" r="2"/><circle cx="36" cy="54" r="2"/><circle cx="46" cy="48" r="2"/></g>');
-    if (code >= 95) return svg('<ellipse cx="36" cy="28" rx="16" ry="10" fill="#cfc6b6"/><path d="M34 40l-6 14h8l-4 12 12-16h-8l6-10z" fill="#f0e2bc"/>');
-    return svg('<ellipse cx="36" cy="36" rx="18" ry="12" fill="#f4efe6"/>');
+    if (code === 0) return svg('<circle cx="36" cy="36" r="12" fill="#e7c56a"/><g stroke="#8a6230" stroke-width="2.4" stroke-linecap="round"><path d="M36 10v7M36 55v7M10 36h7M55 36h7M16 16l5 5M51 51l5 5M56 16l-5 5M21 51l-5 5"/></g>');
+    if (code === 1 || code === 2) return svg('<circle cx="26" cy="28" r="10" fill="#e7c56a"/><ellipse cx="40" cy="42" rx="16" ry="11" fill="#8a7360"/>');
+    if (code === 3) return svg('<ellipse cx="38" cy="40" rx="18" ry="11" fill="#6e5c4c"/><ellipse cx="26" cy="36" rx="12" ry="9" fill="#8a7360"/>');
+    if (code === 45 || code === 48) return svg('<ellipse cx="36" cy="40" rx="20" ry="9" fill="#8a8074"/>');
+    if (code >= 51 && code <= 67) return svg('<ellipse cx="36" cy="28" rx="16" ry="10" fill="#6e5c4c"/><g stroke="#3d6280" stroke-width="2" stroke-linecap="round"><path d="M24 44v10M36 42v14M48 44v10"/></g>');
+    if (code >= 71 && code <= 77) return svg('<ellipse cx="36" cy="30" rx="16" ry="10" fill="#6e5c4c"/><g fill="#d4b16a"><circle cx="26" cy="50" r="2"/><circle cx="36" cy="54" r="2"/><circle cx="46" cy="48" r="2"/></g>');
+    if (code >= 95) return svg('<ellipse cx="36" cy="28" rx="16" ry="10" fill="#5c4e42"/><path d="M34 40l-6 14h8l-4 12 12-16h-8l6-10z" fill="#b89146"/>');
+    return svg('<ellipse cx="36" cy="36" rx="16" ry="11" fill="#6e5c4c"/>');
   }
 
   function wmoText(code) {
@@ -446,7 +460,7 @@
     if (song.page_path) {
       const story = document.createElement("a");
       story.href = song.page_path;
-      story.textContent = "Read the story";
+      story.textContent = "Song Story / Lyrics";
       actions.append(story);
     }
     const listen = document.createElement("a");
