@@ -18,11 +18,11 @@
 <meta name="twitter:title" content="Blake Pierce | Missouri Storyteller | BTP Records">
 <meta name="twitter:description" content="Missouri roots. Timeless stories. Songs from Sikeston and the Missouri Bootheel.">
 <meta name="twitter:image" content="https://music.blakethomaspierce.com/assets/img/sikeston-entrance-hero.jpg">
-<meta name="theme-color" content="#24180f">
+<meta name="theme-color" content="#3a2718">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/sikeston-entrance-hero.jpg">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
@@ -116,49 +116,72 @@
 </header>
 <main id="main">
   <section class="hero" aria-label="Welcome to Sikeston">
-    <img class="hero-photo" src="/assets/img/sikeston-entrance-hero.jpg" width="1280" height="720" alt="The wooden Welcome to Sikeston, Missouri sign at golden hour, with cotton fields, tractors, a farmhouse, a barn, grain silos, and telephone poles.">
-    <div class="hero-lockup">
-      <p class="eyebrow">Southeast Missouri</p>
-      <h1>Blake Pierce</h1>
-      <p class="identity">Missouri Storyteller</p>
-      <p class="label-name">BTP Records</p>
-      <p class="tagline">Missouri Roots. Timeless Stories.</p>
-      <p class="subtag">Where our roots run deep and our stories live forever.</p>
+    <div class="hero-frame">
+      <img class="hero-photo" src="/assets/img/sikeston-entrance-hero.jpg" width="1280" height="720" alt="The wooden Welcome to Sikeston, Missouri sign at golden hour, with cotton fields, tractors, a farmhouse, a barn, grain silos, and telephone poles." fetchpriority="high">
+      <div class="hero-lockup">
+        <div class="hero-plate">
+          <p class="eyebrow">Southeast Missouri</p>
+          <h1>Blake Pierce</h1>
+          <p class="identity">Missouri Storyteller</p>
+          <div class="ornament" aria-hidden="true"><span></span></div>
+          <p class="label-name">BTP Records</p>
+          <p class="tagline">Missouri Roots. Timeless Stories.</p>
+          <p class="subtag">Where our roots run deep and our stories live forever.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="instruments" aria-label="Sikeston clock, weather, and visitors">
-    <article class="panel clock" id="clock">
+  <section class="band-instruments" aria-label="Sikeston clock, weather, and visitors">
+    <div class="instruments">
+    <article class="instrument clock" id="clock">
       <h2>Sikeston Time</h2>
-      <div class="clock-case">
-        <svg class="clock-face" viewBox="0 0 200 200" aria-hidden="true">
-          <circle cx="100" cy="100" r="97" fill="#3a291c"/>
-          <circle cx="100" cy="100" r="90" fill="#c6a15a"/>
-          <circle cx="100" cy="100" r="83" fill="#f6f1e6"/>
-          <g stroke="#5a4030" stroke-linecap="round">
-            <line x1="100" y1="22" x2="100" y2="32" stroke-width="3"/>
-            <line x1="139" y1="32.5" x2="134" y2="41" stroke-width="2"/>
-            <line x1="167.5" y1="61" x2="159" y2="66" stroke-width="2"/>
-            <line x1="178" y1="100" x2="168" y2="100" stroke-width="3"/>
-            <line x1="167.5" y1="139" x2="159" y2="134" stroke-width="2"/>
-            <line x1="139" y1="167.5" x2="134" y2="159" stroke-width="2"/>
-            <line x1="100" y1="178" x2="100" y2="168" stroke-width="3"/>
-            <line x1="61" y1="167.5" x2="66" y2="159" stroke-width="2"/>
-            <line x1="32.5" y1="139" x2="41" y2="134" stroke-width="2"/>
-            <line x1="22" y1="100" x2="32" y2="100" stroke-width="3"/>
-            <line x1="32.5" y1="61" x2="41" y2="66" stroke-width="2"/>
-            <line x1="61" y1="32.5" x2="66" y2="41" stroke-width="2"/>
+      <div class="clock-stage">
+        <img class="clock-dial" src="/assets/img/antique-clock-dial.png" width="1024" height="1024" alt="">
+        <svg class="clock-hands" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="blued-steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9aa3ae"/>
+              <stop offset="0.22" stop-color="#3d4654"/>
+              <stop offset="0.55" stop-color="#161c26"/>
+              <stop offset="0.78" stop-color="#6d5738"/>
+              <stop offset="1" stop-color="#1a140e"/>
+            </linearGradient>
+            <linearGradient id="burnished" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3e2b6"/>
+              <stop offset="0.45" stop-color="#b89146"/>
+              <stop offset="1" stop-color="#5a4014"/>
+            </linearGradient>
+            <linearGradient id="crimson-hand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6e221c"/>
+              <stop offset="0.5" stop-color="#c4543c"/>
+              <stop offset="1" stop-color="#7a2822"/>
+            </linearGradient>
+            <filter id="hand-lift" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0.4" dy="0.8" stdDeviation="0.55" flood-color="#140e08" flood-opacity="0.55"/>
+            </filter>
+          </defs>
+          <g filter="url(#hand-lift)">
+            <g id="hand-hour">
+              <path fill="url(#blued-steel)" stroke="#d4b16a" stroke-width="0.35" d="M100 57.5c-3.6 6.2-4.8 13.4-2.7 22.2l1.15 13.2h3.1l1.15-13.2c2.1-8.8.9-16-2.7-22.2z"/>
+              <path fill="url(#burnished)" d="M100 49.5c-4.4 7.2-3.2 14.2 0 17.2 3.2-3 4.4-10 0-17.2z"/>
+              <path fill="#120e0a" opacity="0.55" d="M100 64.5l2.05 8.2L100 84.5l-2.05-11.8z"/>
+              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.3" d="M98.15 107.4h3.7l-.7 8.2h-2.3z"/>
+            </g>
+            <g id="hand-minute">
+              <path fill="url(#blued-steel)" stroke="#c6a56a" stroke-width="0.3" d="M100 41.5c-2.3 9.4-2.9 20.6-1.35 36.2l.45 15.2h1.8l.45-15.2c1.55-15.6.95-26.8-1.35-36.2z"/>
+              <path fill="url(#burnished)" d="M100 34.2c-2.7 5.6-2.1 11.2 0 13.6 2.1-2.4 2.7-8 0-13.6z"/>
+              <path fill="#120e0a" opacity="0.5" d="M100 48l1.35 14.5L100 82.5 98.65 62.5z"/>
+              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.25" d="M98.55 107.4h2.9L100 119.2z"/>
+            </g>
+            <g id="hand-second">
+              <line x1="100" y1="33" x2="100" y2="93.2" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
+              <line x1="100" y1="107" x2="100" y2="121" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
+              <circle cx="100" cy="116.5" r="3.1" fill="none" stroke="#d4b16a" stroke-width="0.75"/>
+              <circle cx="100" cy="116.5" r="1.45" fill="#8d2c28"/>
+              <path fill="#d4b16a" d="M100 29.2l1.55 6.2L100 33.6l-1.55 1.8z"/>
+            </g>
           </g>
-          <g fill="#2a1c10" font-family="Georgia, serif" font-size="16" text-anchor="middle">
-            <text x="100" y="48">12</text>
-            <text x="158" y="106">3</text>
-            <text x="100" y="168">6</text>
-            <text x="44" y="106">9</text>
-          </g>
-          <line id="hand-hour" class="hand hour" x1="100" y1="108" x2="100" y2="62"/>
-          <line id="hand-minute" class="hand minute" x1="100" y1="112" x2="100" y2="42"/>
-          <line id="hand-second" class="hand second" x1="100" y1="118" x2="100" y2="34"/>
-          <circle cx="100" cy="100" r="4.5" fill="#7c5c2c"/>
         </svg>
       </div>
       <div class="plaque">
@@ -169,7 +192,7 @@
       </div>
     </article>
 
-    <article class="panel" id="weather" aria-live="polite">
+    <article class="instrument weather" id="weather" aria-live="polite">
       <h2>Sikeston Weather</h2>
       <div class="wx-row">
         <div id="wx-icon-slot"></div>
@@ -183,16 +206,20 @@
       <p class="wx-source" id="wx-source">36.8767, −89.5879</p>
     </article>
 
-    <article class="panel" id="counter">
+    <article class="instrument counter" id="counter">
       <h2>Visitors</h2>
-      <div class="drums" id="visit-drums" aria-hidden="true">
-        <span class="drum dash">—</span>
+      <div class="flap-housing">
+        <div class="drums" id="visit-drums" aria-hidden="true">
+          <span class="drum dash">—</span>
+        </div>
       </div>
+      <p class="plate-caption">Sikeston · Missouri</p>
       <p class="counter-status" id="visit-status">Syncing live counter</p>
       <p class="counter-unique">Unique visitors <strong id="unique-count">—</strong></p>
       <p class="sr-only" id="visit-live" aria-live="polite">Syncing live counter</p>
       <p class="counter-note">A random id in this browser keeps a quick refresh from counting twice. Automated visits are skipped. The counter shows a dash until the live tally is confirmed.</p>
     </article>
+    </div>
   </section>
 
   <aside class="disclosure" aria-label="Music credits">
@@ -201,7 +228,8 @@
     <p>Music composed and produced by BTP Records.</p>
   </aside>
 
-  <section class="section" id="sounds" aria-labelledby="sounds-title">
+  <section class="band band-deep" id="sounds" aria-labelledby="sounds-title">
+    <div class="wrap">
     <div class="section-head">
       <h2 id="sounds-title">Sounds of Southeast Missouri</h2>
       <p>Country songs from Sikeston, the Bootheel, the Mississippi, and the stretch of I-55 that runs home. Listen on Apple Music, then come back for the stories and the lyrics.</p>
@@ -214,7 +242,7 @@
           <p class="meta">Country · 4:28 · November 28, 2026</p>
           <p class="blurb">A hometown tribute to Sikeston, Missouri — white cotton, Bulldog lights, throwed rolls, and rodeo nights.</p>
           <div class="card-actions">
-            <a href="/songs/sikeston/">Read the story</a>
+            <a href="/songs/sikeston/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/sikeston/6840239883?i=6840239884" data-apple-song="sikeston" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -226,7 +254,7 @@
           <p class="meta">Country · 3:55 · December 6, 2026 · Mild language</p>
           <p class="blurb">One night on Interstate 55 between the Missouri Bootheel and St. Louis, and the long want to make it home.</p>
           <div class="card-actions">
-            <a href="/songs/feelin-alive-on-i-55/">Read the story</a>
+            <a href="/songs/feelin-alive-on-i-55/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/feelin-alive-on-i-55/6843719524?i=6843719525" data-apple-song="feelin-alive-on-i-55" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -238,7 +266,7 @@
           <p class="meta">Country · 3:32 · December 9, 2026 · Explicit</p>
           <p class="blurb">A Saturday-night tailgate in Missouri cotton country. The rain comes down, and nobody leaves.</p>
           <div class="card-actions">
-            <a href="/songs/rain-aint-runnin-us-off/">Read the story</a>
+            <a href="/songs/rain-aint-runnin-us-off/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/rain-aint-runnin-us-off/6845279327?i=6845279328" data-apple-song="rain-aint-runnin-us-off" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -250,7 +278,7 @@
           <p class="meta">Country · 4:02 · December 13, 2026</p>
           <p class="blurb">A thank-you from Sikeston for the listeners, Apple Music, and ONCE Music Distribution.</p>
           <div class="card-actions">
-            <a href="/songs/nobody-to-somebody/">Read the story</a>
+            <a href="/songs/nobody-to-somebody/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/nobody-to-somebody/6846616568?i=6846616569" data-apple-song="nobody-to-somebody" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -262,7 +290,7 @@
           <p class="meta">Country · 5:07 · December 14, 2026</p>
           <p class="blurb">A country song for the Missouri Bootheel, the cotton country of Southeast Missouri.</p>
           <div class="card-actions">
-            <a href="/songs/bootheel-pickin/">Read the story</a>
+            <a href="/songs/bootheel-pickin/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/bootheel-pickin/6847281984?i=6847281985" data-apple-song="bootheel-pickin" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -274,7 +302,7 @@
           <p class="meta">Country · 4:30 · December 9, 2026</p>
           <p class="blurb">A country song for the Sikeston Jaycee Bootheel Rodeo and a long night in Southeast Missouri.</p>
           <div class="card-actions">
-            <a href="/songs/rodeo-all-night-long/">Read the story</a>
+            <a href="/songs/rodeo-all-night-long/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/rodeo-all-night-long/6845279611?i=6845279612" data-apple-song="rodeo-all-night-long" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
@@ -286,15 +314,17 @@
           <p class="meta">Country · 4:28 · November 30, 2026</p>
           <p class="blurb">A Missouri tribute to the Mississippi River and to Mark Twain, from a boy with a pencil in a classroom.</p>
           <div class="card-actions">
-            <a href="/songs/mighty-muddy-mississippi/">Read the story</a>
+            <a href="/songs/mighty-muddy-mississippi/">Song Story / Lyrics</a>
             <a href="https://music.apple.com/us/album/mighty-muddy-mississippi/6840834030?i=6840834031" data-apple-song="mighty-muddy-mississippi" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
           </div>
         </div>
       </article>
     </div>
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="apple-title">
+  <section class="band" aria-labelledby="apple-title">
+    <div class="wrap">
     <div class="apple-banner">
       <div>
         <h2 id="apple-title">Hear Blake Pierce on Apple Music</h2>
@@ -302,30 +332,53 @@
       </div>
       <a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Open Apple Music</a>
     </div>
+    </div>
   </section>
 
-  <section class="section" id="landmarks" aria-labelledby="landmarks-title">
-    <div class="section-head">
-      <h2 id="landmarks-title">Sikeston, on the way home</h2>
-      <p>Four hometown places that show up in the songs and in the ordinary week of Southeast Missouri. Tap a plate for the story.</p>
-    </div>
-    <div class="landmark-strip">
-      <button class="landmark" type="button" data-landmark="dlg-lamberts">
-        <img src="/assets/img/landmark-lamberts.jpg" width="1280" height="720" alt="A country restaurant plate celebrating Lambert’s Cafe, Home of Throwed Rolls, in Sikeston.">
-        <span><strong>Lambert’s Cafe</strong><em>Home of Throwed Rolls</em></span>
-      </button>
-      <button class="landmark" type="button" data-landmark="dlg-jays">
-        <img src="/assets/img/landmark-jays.jpg" width="1280" height="720" alt="A fried-chicken plate on a brick main street, celebrating Jay’s Krispy Fried Chicken in Sikeston.">
-        <span><strong>Jay’s Krispy Fried Chicken</strong><em>North Main Street</em></span>
-      </button>
-      <button class="landmark" type="button" data-landmark="dlg-kirbys">
-        <img src="/assets/img/landmark-kirbys.jpg" width="1280" height="720" alt="A burger plate in front of a 1907 brick diner, celebrating Kirby’s Sandwich Shop.">
-        <span><strong>Kirby’s Sandwich Shop</strong><em>Famous hamburgers since 1907</em></span>
-      </button>
-      <button class="landmark" type="button" data-landmark="dlg-rodeo">
-        <img src="/assets/img/landmark-rodeo.jpg" width="1280" height="720" alt="A sunset rodeo arena celebrating the Sikeston Jaycee Bootheel Rodeo.">
-        <span><strong>Bootheel Rodeo</strong><em>Sikeston Jaycee Bootheel Rodeo</em></span>
-      </button>
+  <section class="bootheel" id="landmarks" aria-labelledby="landmarks-title">
+    <figure class="cotton-banner">
+      <img src="/assets/img/sikeston-cotton-farms-banner.jpg" width="1280" height="720" alt="A Missouri Bootheel cotton harvest at sunset: rows of white cotton, a green cotton picker, a round cotton bale, a red tractor, a red barn, grain bins, and a white farmhouse.">
+      <figcaption>
+        <p class="eyebrow">The land behind the songs</p>
+        <h2 id="landmarks-title">Cotton Fields, Bootheel Farms &amp; Southeast Missouri Roots</h2>
+        <p>White cotton, red barns, and the long Bootheel light in Blake Pierce’s songs.</p>
+      </figcaption>
+    </figure>
+    <div class="landmark-wrap">
+      <div class="landmark-intro">
+        <h3>Sikeston, on the way home</h3>
+        <p>Four hometown places that show up in the songs and in the ordinary week of Southeast Missouri. Tap a plate for the story.</p>
+      </div>
+      <div class="landmark-gallery">
+        <button class="landmark" type="button" data-landmark="dlg-lamberts">
+          <span class="mat">
+            <img src="/assets/img/landmark-lamberts.jpg" width="1280" height="720" alt="Lambert’s Cafe in Sikeston: the green facade reading LAMBERT’S CAFE and WWW.THROWEDROLLS.COM, a timber porch with American flags, a wagon wheel, and the Home of Throwed Rolls mural.">
+            <span class="corners" aria-hidden="true"></span>
+          </span>
+          <span class="caption"><strong>Lambert’s Cafe</strong><em>Home of Throwed Rolls · East Malone Avenue</em></span>
+        </button>
+        <button class="landmark" type="button" data-landmark="dlg-rodeo">
+          <span class="mat">
+            <img src="/assets/img/landmark-rodeo.jpg" width="1280" height="720" alt="A bull rider bursting from the chute at the Sikeston Jaycee Bootheel Rodeo, under sunset stadium lights with packed grandstands.">
+            <span class="corners" aria-hidden="true"></span>
+          </span>
+          <span class="caption"><strong>Sikeston Jaycee Bootheel Rodeo</strong><em>North Ingram Road</em></span>
+        </button>
+        <button class="landmark" type="button" data-landmark="dlg-jays">
+          <span class="mat">
+            <img src="/assets/img/landmark-jays.jpg" width="1280" height="720" alt="The Jay’s Krispy Fried Chicken storefront in Sikeston, Missouri.">
+            <span class="corners" aria-hidden="true"></span>
+          </span>
+          <span class="caption"><strong>Jay’s Krispy Fried Chicken</strong><em>North Main Street</em></span>
+        </button>
+        <button class="landmark" type="button" data-landmark="dlg-kirbys">
+          <span class="mat">
+            <img src="/assets/img/landmark-kirbys.jpg" width="1280" height="720" alt="The Kirby’s Famous Hamburgers Since 1907 storefront in Sikeston, Missouri.">
+            <span class="corners" aria-hidden="true"></span>
+          </span>
+          <span class="caption"><strong>Kirby’s Sandwich Shop</strong><em>Famous hamburgers since 1907 · Kingshighway</em></span>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -378,7 +431,8 @@
     </div>
   </dialog>
 
-  <section class="section bio-grid" id="biography" aria-labelledby="bio-title">
+  <section class="band band-deep" id="biography" aria-labelledby="bio-title">
+    <div class="wrap bio-grid">
     <div>
       <p class="kicker">Official artist biography</p>
       <h2 id="bio-title">A storyteller from Sikeston</h2>
@@ -390,6 +444,7 @@
       <p>The songs here are the Sounds of Southeast Missouri. Sikeston is a hometown tribute. Feelin’ Alive on I-55 runs the highway between the Bootheel and St. Louis. Rain Ain’t Runnin’ Us Off is a Saturday night when the weather will not clear the tailgate. Nobody to Somebody thanks the people who let a Sikeston story travel farther than he expected. Bootheel Pickin’ stays in that cotton country. Rodeo All Night Long belongs to the Sikeston Jaycee Bootheel Rodeo. Mighty Muddy Mississippi is a tribute to the river and to Mark Twain.</p>
       <p>Blake Thomas Pierce is not the mystery and thriller author who also uses the name Blake Pierce.</p>
       <p>Missouri roots. Timeless stories.</p>
+    </div>
     </div>
   </section>
   <noscript>
