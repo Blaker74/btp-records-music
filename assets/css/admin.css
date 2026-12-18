@@ -1,0 +1,135 @@
+body.admin {
+  background: #f4efe6;
+  color: #24180f;
+}
+
+.admin-main {
+  width: min(1080px, calc(100% - 2rem));
+  margin: 1.4rem auto 3rem;
+}
+.admin-main h1 { font-family: "Fraunces", Georgia, serif; font-weight: 560; margin-bottom: 0.3rem; }
+
+.setup {
+  background: #fff8e8;
+  border: 1px solid #b68b45;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.setup pre {
+  white-space: pre-wrap;
+  background: #24180f;
+  color: #f4efe6;
+  padding: 0.7rem 0.8rem;
+  border-radius: 8px;
+  overflow: auto;
+  font-size: 0.85rem;
+}
+
+.login-card,
+.stat-grid article,
+.block,
+.song-editor {
+  background: #fbf7f0;
+  border: 1px solid rgba(90, 64, 48, 0.16);
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.login-card {
+  max-width: 28rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.7rem;
+  font-weight: 650;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="url"],
+input[type="date"],
+textarea {
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid #cbbba4;
+  font: inherit;
+  background: #fff;
+}
+
+textarea { min-height: 4.5rem; resize: vertical; }
+
+button,
+.button {
+  min-height: 44px;
+  margin-top: 0.8rem;
+  margin-right: 0.4rem;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  background: #3c2b1f;
+  color: #f4efe6;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button.secondary { background: transparent; color: #3c2b1f; border: 1px solid #5a4030; }
+button.warn { background: #8d4b32; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.status { min-height: 1.4rem; }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+.stat-grid strong {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.stat-grid p,
+.note { color: #4d3c2d; margin: 0.35rem 0 0; }
+
+.block { margin: 0.8rem 0; }
+.block h2,
+.song-editor h3 { font-family: "Fraunces", Georgia, serif; margin: 0 0 0.4rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 0.35rem 0.4rem; border-bottom: 1px solid rgba(90, 64, 48, 0.15); vertical-align: top; }
+
+.bar {
+  height: 0.7rem;
+  background: #e6dccb;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-top: 0.2rem;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: #7c5c2c;
+}
+
+.song-editor { margin-bottom: 0.8rem; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.check { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.7rem; font-weight: 650; }
+.check input { width: auto; }
+
+@media (max-width: 800px) {
+  .stat-grid, .row-2 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .stat-grid, .row-2 { grid-template-columns: 1fr; }
+}

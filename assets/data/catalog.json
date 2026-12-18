@@ -1,0 +1,59 @@
+{
+  "artist": "Blake Pierce",
+  "label": "BTP Records",
+  "apple_artist_url": "https://music.apple.com/us/artist/blake-pierce/6840237429",
+  "songs": [
+    {
+      "slug": "sikeston",
+      "title": "Sikeston",
+      "apple_url": "https://music.apple.com/us/album/sikeston/6840239883?i=6840239884",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/e9/b4/cae9b453-ccb6-a98f-834f-7d95c3c82078/96a86b24-8094-4204-87de-4948416f45d5.jpg/600x600bb.jpg",
+      "artwork_large_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/e9/b4/cae9b453-ccb6-a98f-834f-7d95c3c82078/96a86b24-8094-4204-87de-4948416f45d5.jpg/1000x1000bb.jpg",
+      "release_date": "2026-11-28",
+      "duration_label": "4:28",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/sikeston/",
+      "blurb": "A hometown tribute to Sikeston, Missouri — white cotton, Bulldog lights, throwed rolls, and rodeo nights."
+    },
+    {
+      "slug": "feelin-alive-on-i-55",
+      "title": "Feelin’ Alive on I-55",
+      "apple_url": "https://music.apple.com/us/album/feelin-alive-on-i-55/6843719524?i=6843719525",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/58/54/8f5854a5-0a12-b827-9cef-9fb2810e75e5/e41f4bac-731d-48bf-ace7-8a55e311016a.jpg/600x600bb.jpg",
+      "artwork_large_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/58/54/8f5854a5-0a12-b827-9cef-9fb2810e75e5/e41f4bac-731d-48bf-ace7-8a55e311016a.jpg/1000x1000bb.jpg",
+      "release_date": "2026-12-06",
+      "duration_label": "3:55",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/feelin-alive-on-i-55/",
+      "blurb": "One night on Interstate 55 between the Missouri Bootheel and St. Louis, and the long want to make it home."
+    },
+    {
+      "slug": "rain-aint-runnin-us-off",
+      "title": "Rain Ain’t Runnin’ Us Off",
+      "apple_url": "https://music.apple.com/us/album/rain-aint-runnin-us-off/6845279327?i=6845279328",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/b4/d7/beb4d7fd-f5ef-538a-7ec3-33d5d3b47913/e35f438d-0b51-4803-8751-1f2b13b62fab.jpg/600x600bb.jpg",
+      "artwork_large_url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/b4/d7/beb4d7fd-f5ef-538a-7ec3-33d5d3b47913/e35f438d-0b51-4803-8751-1f2b13b62fab.jpg/1000x1000bb.jpg",
+      "release_date": "2026-12-09",
+      "duration_label": "3:32",
+      "genre": "Country",
+      "explicit_flag": "explicit",
+      "page_path": "/songs/rain-aint-runnin-us-off/",
+      "blurb": "A Saturday-night tailgate in Missouri cotton country. The rain comes down, and nobody leaves."
+    },
+    {
+      "slug": "nobody-to-somebody",
+      "title": "Nobody to Somebody",
+      "apple_url": "https://music.apple.com/us/album/nobody-to-somebody/6846616568?i=6846616569",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/a3/76/f8a37679-7272-cdac-1773-8bc6c524505b/1966d313-4f0e-487d-9e2c-721e86568533.jpg/600x600bb.jpg",
+      "artwork_large_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/a3/76/f8a37679-7272-cdac-1773-8bc6c524505b/1966d313-4f0e-487d-9e2c-721e86568533.jpg/1000x1000bb.jpg",
+      "release_date": "2026-12-13",
+      "duration_label": "4:02",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/nobody-to-somebody/",
+      "blurb": "A thank-you from Sikeston for the listeners, Apple Music, and ONCE Music Distribution."
+    }
+  ]
+}
