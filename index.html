@@ -188,7 +188,7 @@
   <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
   <nav id="primary-navigation" aria-label="Primary">
     <a href="#sounds">Music</a>
-    <a href="#hometown">Sikeston</a>
+    <a href="#landmarks">Sikeston</a>
     <a href="#biography">About Blake</a>
     <a href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Apple Music</a>
     <a class="crossnav-tab" data-crossnav="multiverse" href="https://blakethomaspierce.com/">BTP Multiverse</a>
@@ -211,6 +211,97 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band-instruments" id="hometown" aria-labelledby="hometown-title">
+    <h2 id="hometown-title" class="sr-only">Live from Sikeston, Missouri</h2>
+    <div class="instruments">
+    <article class="instrument clock" id="clock">
+      <h2>Sikeston Time</h2>
+      <div class="clock-stage">
+        <img class="clock-dial" src="/assets/img/antique-clock-dial.webp" width="1024" height="1024" alt="" decoding="async">
+        <svg class="clock-hands" viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="blued-steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9aa3ae"/>
+              <stop offset="0.22" stop-color="#3d4654"/>
+              <stop offset="0.55" stop-color="#161c26"/>
+              <stop offset="0.78" stop-color="#6d5738"/>
+              <stop offset="1" stop-color="#1a140e"/>
+            </linearGradient>
+            <linearGradient id="burnished" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f3e2b6"/>
+              <stop offset="0.45" stop-color="#b89146"/>
+              <stop offset="1" stop-color="#5a4014"/>
+            </linearGradient>
+            <linearGradient id="crimson-hand" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#6e221c"/>
+              <stop offset="0.5" stop-color="#c4543c"/>
+              <stop offset="1" stop-color="#7a2822"/>
+            </linearGradient>
+            <filter id="hand-lift" x="-40%" y="-40%" width="180%" height="180%">
+              <feDropShadow dx="0.4" dy="0.8" stdDeviation="0.55" flood-color="#140e08" flood-opacity="0.55"/>
+            </filter>
+          </defs>
+          <g filter="url(#hand-lift)">
+            <g id="hand-hour">
+              <path fill="url(#blued-steel)" stroke="#d4b16a" stroke-width="0.35" d="M100 57.5c-3.6 6.2-4.8 13.4-2.7 22.2l1.15 13.2h3.1l1.15-13.2c2.1-8.8.9-16-2.7-22.2z"/>
+              <path fill="url(#burnished)" d="M100 49.5c-4.4 7.2-3.2 14.2 0 17.2 3.2-3 4.4-10 0-17.2z"/>
+              <path fill="#120e0a" opacity="0.55" d="M100 64.5l2.05 8.2L100 84.5l-2.05-11.8z"/>
+              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.3" d="M98.15 107.4h3.7l-.7 8.2h-2.3z"/>
+            </g>
+            <g id="hand-minute">
+              <path fill="url(#blued-steel)" stroke="#c6a56a" stroke-width="0.3" d="M100 41.5c-2.3 9.4-2.9 20.6-1.35 36.2l.45 15.2h1.8l.45-15.2c1.55-15.6.95-26.8-1.35-36.2z"/>
+              <path fill="url(#burnished)" d="M100 34.2c-2.7 5.6-2.1 11.2 0 13.6 2.1-2.4 2.7-8 0-13.6z"/>
+              <path fill="#120e0a" opacity="0.5" d="M100 48l1.35 14.5L100 82.5 98.65 62.5z"/>
+              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.25" d="M98.55 107.4h2.9L100 119.2z"/>
+            </g>
+            <g id="hand-second">
+              <line x1="100" y1="33" x2="100" y2="93.2" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
+              <line x1="100" y1="107" x2="100" y2="121" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
+              <circle cx="100" cy="116.5" r="3.1" fill="none" stroke="#d4b16a" stroke-width="0.75"/>
+              <circle cx="100" cy="116.5" r="1.45" fill="#8d2c28"/>
+              <path fill="#d4b16a" d="M100 29.2l1.55 6.2L100 33.6l-1.55 1.8z"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+      <div class="plaque">
+        <p class="clock-day" id="clock-day">—</p>
+        <p class="clock-date" id="clock-date">Sikeston, Missouri</p>
+        <p class="clock-digital" id="clock-digital">—</p>
+        <p class="clock-place">Central Time · America/Chicago</p>
+      </div>
+    </article>
+
+    <article class="instrument weather" id="weather" aria-live="polite">
+      <h2>Sikeston Weather</h2>
+      <div class="wx-row">
+        <div id="wx-icon-slot"></div>
+        <div>
+          <p class="wx-temp" id="wx-temp">—</p>
+          <p class="wx-cond" id="wx-cond">Checking the Bootheel sky…</p>
+        </div>
+      </div>
+      <p class="wx-range" id="wx-range"></p>
+      <p class="wx-updated" id="wx-updated"></p>
+      <p class="wx-source" id="wx-source">36.8767, −89.5879</p>
+    </article>
+
+    <article class="instrument counter" id="counter">
+      <h2>Site visits</h2>
+      <div class="flap-housing">
+        <div class="drums" id="visit-drums" aria-hidden="true">
+          <span class="drum dash">—</span>
+        </div>
+      </div>
+      <p class="plate-caption">Sikeston · Missouri</p>
+      <p class="counter-status" id="visit-status">Syncing live counter</p>
+      <p class="counter-unique">Unique browsers <strong id="unique-count">—</strong></p>
+      <p class="sr-only" id="visit-live" aria-live="polite">Syncing live counter</p>
+      <p class="counter-note">Site visits, not music streams.</p>
+    </article>
     </div>
   </section>
 
@@ -355,7 +446,7 @@
           <p class="meta">Country · 5:08 · December 6, 2026</p>
           <p class="blurb">A Missouri country single by Blake Pierce, the Missouri Storyteller from Sikeston.</p>
           <div class="card-actions">
-            <a class="listen-action" href="https://music.apple.com/us/album/missouri-moon-single/6843719437?ls=1" data-apple-song="missouri-moon" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="listen-action" href="https://music.apple.com/us/album/missouri-moon/6843719437?i=6843719438" data-apple-song="missouri-moon" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
             <a class="story-action" href="/songs/missouri-moon/">Song Story / Lyrics</a>
           </div>
         </div>
@@ -401,97 +492,6 @@
       </div>
       <a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Open Apple Music</a>
     </div>
-    </div>
-  </section>
-
-<section class="band-instruments" id="hometown" aria-labelledby="hometown-title">
-    <div class="wrap hometown-heading"><h2 id="hometown-title">Back home in Sikeston</h2><p>The local time, weather and the people following the journey.</p></div>
-    <div class="instruments">
-    <article class="instrument clock" id="clock">
-      <h2>Sikeston Time</h2>
-      <div class="clock-stage">
-        <img class="clock-dial" src="/assets/img/antique-clock-dial.webp" width="1024" height="1024" alt="" loading="lazy" decoding="async">
-        <svg class="clock-hands" viewBox="0 0 200 200" aria-hidden="true">
-          <defs>
-            <linearGradient id="blued-steel" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#9aa3ae"/>
-              <stop offset="0.22" stop-color="#3d4654"/>
-              <stop offset="0.55" stop-color="#161c26"/>
-              <stop offset="0.78" stop-color="#6d5738"/>
-              <stop offset="1" stop-color="#1a140e"/>
-            </linearGradient>
-            <linearGradient id="burnished" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#f3e2b6"/>
-              <stop offset="0.45" stop-color="#b89146"/>
-              <stop offset="1" stop-color="#5a4014"/>
-            </linearGradient>
-            <linearGradient id="crimson-hand" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#6e221c"/>
-              <stop offset="0.5" stop-color="#c4543c"/>
-              <stop offset="1" stop-color="#7a2822"/>
-            </linearGradient>
-            <filter id="hand-lift" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0.4" dy="0.8" stdDeviation="0.55" flood-color="#140e08" flood-opacity="0.55"/>
-            </filter>
-          </defs>
-          <g filter="url(#hand-lift)">
-            <g id="hand-hour">
-              <path fill="url(#blued-steel)" stroke="#d4b16a" stroke-width="0.35" d="M100 57.5c-3.6 6.2-4.8 13.4-2.7 22.2l1.15 13.2h3.1l1.15-13.2c2.1-8.8.9-16-2.7-22.2z"/>
-              <path fill="url(#burnished)" d="M100 49.5c-4.4 7.2-3.2 14.2 0 17.2 3.2-3 4.4-10 0-17.2z"/>
-              <path fill="#120e0a" opacity="0.55" d="M100 64.5l2.05 8.2L100 84.5l-2.05-11.8z"/>
-              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.3" d="M98.15 107.4h3.7l-.7 8.2h-2.3z"/>
-            </g>
-            <g id="hand-minute">
-              <path fill="url(#blued-steel)" stroke="#c6a56a" stroke-width="0.3" d="M100 41.5c-2.3 9.4-2.9 20.6-1.35 36.2l.45 15.2h1.8l.45-15.2c1.55-15.6.95-26.8-1.35-36.2z"/>
-              <path fill="url(#burnished)" d="M100 34.2c-2.7 5.6-2.1 11.2 0 13.6 2.1-2.4 2.7-8 0-13.6z"/>
-              <path fill="#120e0a" opacity="0.5" d="M100 48l1.35 14.5L100 82.5 98.65 62.5z"/>
-              <path fill="url(#blued-steel)" stroke="#b89146" stroke-width="0.25" d="M98.55 107.4h2.9L100 119.2z"/>
-            </g>
-            <g id="hand-second">
-              <line x1="100" y1="33" x2="100" y2="93.2" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
-              <line x1="100" y1="107" x2="100" y2="121" stroke="url(#crimson-hand)" stroke-width="1.15" stroke-linecap="round"/>
-              <circle cx="100" cy="116.5" r="3.1" fill="none" stroke="#d4b16a" stroke-width="0.75"/>
-              <circle cx="100" cy="116.5" r="1.45" fill="#8d2c28"/>
-              <path fill="#d4b16a" d="M100 29.2l1.55 6.2L100 33.6l-1.55 1.8z"/>
-            </g>
-          </g>
-        </svg>
-      </div>
-      <div class="plaque">
-        <p class="clock-day" id="clock-day">—</p>
-        <p class="clock-date" id="clock-date">Sikeston, Missouri</p>
-        <p class="clock-digital" id="clock-digital">—</p>
-        <p class="clock-place">Central Time · America/Chicago</p>
-      </div>
-    </article>
-
-    <article class="instrument weather" id="weather" aria-live="polite">
-      <h2>Sikeston Weather</h2>
-      <div class="wx-row">
-        <div id="wx-icon-slot"></div>
-        <div>
-          <p class="wx-temp" id="wx-temp">—</p>
-          <p class="wx-cond" id="wx-cond">Checking the Bootheel sky…</p>
-        </div>
-      </div>
-      <p class="wx-range" id="wx-range"></p>
-      <p class="wx-updated" id="wx-updated"></p>
-      <p class="wx-source" id="wx-source">36.8767, −89.5879</p>
-    </article>
-
-    <article class="instrument counter" id="counter">
-      <h2>Visitors</h2>
-      <div class="flap-housing">
-        <div class="drums" id="visit-drums" aria-hidden="true">
-          <span class="drum dash">—</span>
-        </div>
-      </div>
-      <p class="plate-caption">Sikeston · Missouri</p>
-      <p class="counter-status" id="visit-status">Syncing live counter</p>
-      <p class="counter-unique">Unique visitors <strong id="unique-count">—</strong></p>
-      <p class="sr-only" id="visit-live" aria-live="polite">Syncing live counter</p>
-      <p class="counter-note">A dash means the live tally is not available. Visits and unique browsers are not music streams.</p>
-    </article>
     </div>
   </section>
 
