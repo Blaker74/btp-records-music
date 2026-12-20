@@ -1051,7 +1051,7 @@ grant execute on function btp_records.totals() to postgres, service_role;
 -- and must be able to call the helpers. postgres already can.
 
 -- ---------------------------------------------------------------------------
--- Seed the four approved songs. Re-running will not overwrite admin edits.
+-- Seed the approved Apple Music songs. Re-running will not overwrite admin edits.
 -- A deleted seed song is restored on the next run.
 -- ---------------------------------------------------------------------------
 
@@ -1192,5 +1192,8 @@ insert into btp_records.songs (
   true,
   'A Missouri tribute to the Mississippi River and to Mark Twain, from a boy with a pencil in a classroom.',
   '/songs/mighty-muddy-mississippi/'
-)
+),
+('heres-to-the-underdog', 'Here''s To The Underdog', 'https://music.apple.com/us/album/heres-to-the-underdog/6840237796?i=6840237797', 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/600x600bb.jpg', 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/1000x1000bb.jpg', '2026-11-28', '3:40', 220, 'Country', 'notExplicit', 'Here''s To The Underdog - Single', 6840237797, 6840237796, 80, true, 'A country anthem for the overlooked, the underestimated, and everyone who keeps fighting against the odds.', '/songs/heres-to-the-underdog/'),
+('missouri-moon', 'Missouri Moon', 'https://music.apple.com/us/album/missouri-moon-single/6843719437?ls=1', 'https://music.blakethomaspierce.com/assets/img/missouri-moon.webp', 'https://music.blakethomaspierce.com/assets/img/missouri-moon.webp', '2026-12-06', '5:08', 308, 'Country', 'notExplicit', 'Missouri Moon - Single', NULL, 6843719437, 90, true, 'A Missouri country single by Blake Pierce, the Missouri Storyteller from Sikeston.', '/songs/missouri-moon/'),
+('nothing-new-under-the-sun', 'Nothing New Under the Sun', 'https://music.apple.com/us/album/nothing-new-under-the-sun-single/6849466621?ls=1', 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/cb/75/ebcb7513-3b48-d41e-c7bf-7e583bb38e7c/bbc00d9b-2b54-4358-9db1-0475e9da4f0b.jpg/600x600bb.jpg', 'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/cb/75/ebcb7513-3b48-d41e-c7bf-7e583bb38e7c/bbc00d9b-2b54-4358-9db1-0475e9da4f0b.jpg/600x600bb.jpg', '2026-12-19', '4:24', 264, 'Country', 'notExplicit', 'Nothing New Under the Sun - Single', NULL, 6849466621, 100, true, 'A songwriter’s search for a new melody and an original idea in a world that keeps returning to the same human emotions.', '/songs/nothing-new-under-the-sun/')
 on conflict (slug) do nothing;

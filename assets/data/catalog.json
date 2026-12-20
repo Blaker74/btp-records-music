@@ -106,6 +106,31 @@
       "explicit_flag": "notExplicit",
       "page_path": "/songs/heres-to-the-underdog/",
       "blurb": "A country anthem for the overlooked, the underestimated, and everyone who keeps fighting against the odds."
+    },
+    {
+      "slug": "missouri-moon",
+      "title": "Missouri Moon",
+      "apple_url": "https://music.apple.com/us/album/missouri-moon-single/6843719437?ls=1",
+      "artwork_url": "https://music.blakethomaspierce.com/assets/img/missouri-moon.webp",
+      "artwork_large_url": "https://music.blakethomaspierce.com/assets/img/missouri-moon.webp",
+      "release_date": "2026-12-06",
+      "duration_label": "5:08",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/missouri-moon/",
+      "blurb": "A Missouri country single by Blake Pierce, the Missouri Storyteller from Sikeston."
+    },
+    {
+      "slug": "nothing-new-under-the-sun",
+      "title": "Nothing New Under the Sun",
+      "apple_url": "https://music.apple.com/us/album/nothing-new-under-the-sun-single/6849466621?ls=1",
+      "artwork_url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/cb/75/ebcb7513-3b48-d41e-c7bf-7e583bb38e7c/bbc00d9b-2b54-4358-9db1-0475e9da4f0b.jpg/600x600bb.jpg",
+      "release_date": "2026-12-19",
+      "duration_label": "4:24",
+      "genre": "Country",
+      "explicit_flag": "notExplicit",
+      "page_path": "/songs/nothing-new-under-the-sun/",
+      "blurb": "A songwriter’s search for a new melody and an original idea in a world that keeps returning to the same human emotions."
     }
   ]
 }

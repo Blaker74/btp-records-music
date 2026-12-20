@@ -1132,3 +1132,11 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 @media (max-width: 640px) {
   .site-header nav a.crossnav-tab { padding: 0.22rem 0.65rem; margin-left: 0; }
 }
+
+/* Keep the listening action prominent without changing the hometown design. */
+.hero-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem .9rem; margin-top:1rem; }
+.hero-actions .button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+.hero-story-link { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; font-weight:700; }
+.site-header nav a, .card-actions a { min-height:44px; display:inline-flex; align-items:center; }
+.lyrics pre { overflow-wrap:anywhere; }
+@media (max-width:640px) { .hero-actions { flex-direction:column; align-items:stretch; } .hero-story-link { justify-content:center; } }

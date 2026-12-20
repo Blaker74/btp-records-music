@@ -442,6 +442,8 @@
     img.alt = `Cover art for ${song.title} by Blake Pierce`;
     img.width = 600;
     img.height = 600;
+    img.loading = "lazy";
+    img.decoding = "async";
     const body = document.createElement("div");
     body.className = "body";
     const h3 = document.createElement("h3");
@@ -451,7 +453,7 @@
     h3.append(page);
     const meta = document.createElement("p");
     meta.className = "meta";
-    meta.textContent = [song.genre || "Country", song.duration_label, song.release_date].filter(Boolean).join(" · ");
+    meta.textContent = [song.genre || "Country", song.duration_label, song.release_date, song.explicit_flag === "explicit" ? "Explicit" : ""].filter(Boolean).join(" · ");
     const blurb = document.createElement("p");
     blurb.className = "blurb";
     blurb.textContent = song.blurb || "";
@@ -496,7 +498,11 @@
           next.append(songCard(song));
         }
       });
-      existing.forEach((node) => { node.hidden = true; });
+      // The featured video can precede Apple Music availability. Keep that static card visible until a verified store link is added.
+      existing.forEach((node) => {
+        if (node.dataset.slug === "heckemeyer-hoodlums") next.append(node);
+        else node.hidden = true;
+      });
       grid.replaceChildren(next);
     } catch (_) { /* keep the static four-song catalog */ }
   }
