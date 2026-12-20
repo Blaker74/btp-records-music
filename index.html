@@ -181,62 +181,231 @@
 }
 </script>
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/">BTP Records <span>Missouri Storyteller</span></a>
-  <nav aria-label="Primary">
-    <a href="#sounds">Sounds</a>
-    <a href="#landmarks">Sikeston</a>
-    <a href="#biography">Biography</a>
+  <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" hidden>Menu <span aria-hidden="true">☰</span></button>
+  <nav id="primary-navigation" aria-label="Primary">
+    <a href="#sounds">Music</a>
+    <a href="#hometown">Sikeston</a>
+    <a href="#biography">About Blake</a>
     <a href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Apple Music</a>
     <a class="crossnav-tab" data-crossnav="multiverse" href="https://blakethomaspierce.com/">BTP Multiverse</a>
   </nav>
 </header>
 <main id="main">
-  <section class="band band-deep" id="featured" aria-labelledby="featured-title">
-    <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="eyebrow">Featured Song</p>
-        <h2 id="featured-title">Heckemeyer Hoodlums</h2>
-      </div>
-      <p>A proud, gritty Missouri country story from Crooked Creek Road about growing up poor, standing by your brothers, and never forgetting where you came from. “You had cash, but we had us.”</p>
-    </div>
-    <article class="song-card" data-slug="heckemeyer-hoodlums" style="max-width:520px;margin:0 auto;">
-      <img src="https://i.ytimg.com/vi/hdM60zcJZg8/hqdefault.jpg" width="480" height="360" alt="Cover art for Heckemeyer Hoodlums by Blake Pierce" decoding="async">
-      <div class="body">
-        <h3><a href="/songs/heckemeyer-hoodlums/">Heckemeyer Hoodlums</a></h3>
-        <p class="meta">Country · 4:05 · December 19, 2026 · Explicit</p>
-        <p class="blurb">A proud, gritty Missouri country story from Crooked Creek Road about growing up poor, standing by your brothers, and never forgetting where you came from. “You had cash, but we had us.”</p>
-        <div class="card-actions">
-          <a href="/songs/heckemeyer-hoodlums/">Song Story / Lyrics</a>
-          <a href="https://youtu.be/hdM60zcJZg8" target="_blank" rel="noopener noreferrer">Watch Official Music Video</a>
-        </div>
-      </div>
-    </article>
-    </div>
-  </section>
-
-  <section class="hero" aria-label="Welcome to Sikeston">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="hero-frame">
-      <img class="hero-photo" src="/assets/img/sikeston-entrance-hero.jpg" width="1280" height="720" alt="The wooden Welcome to Sikeston, Missouri sign at golden hour, with cotton fields, tractors, a farmhouse, a barn, grain silos, and telephone poles." fetchpriority="high">
+      <img class="hero-photo" src="/assets/img/sikeston-entrance-hero.jpg" width="1280" height="720" alt="The welcome sign at the entrance to Sikeston, Missouri, with cotton fields, tractors and a golden-hour sky." fetchpriority="high" decoding="async">
       <div class="hero-lockup">
         <div class="hero-plate">
-          <p class="eyebrow">Southeast Missouri</p>
-          <h1>Blake Pierce</h1>
+          <p class="eyebrow">BTP Records · Sikeston, Missouri</p>
+          <h1 id="hero-title">Blake Pierce</h1>
           <p class="identity">Missouri Storyteller</p>
-          <div class="ornament" aria-hidden="true"><span></span></div>
-          <p class="label-name">BTP Records</p>
-          <p class="tagline">Missouri Roots. Timeless Stories.</p>
-          <p class="subtag">Where our roots run deep and our stories live forever.</p>
-          <div class="hero-actions"><a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a><a class="hero-story-link" href="#sounds">Explore the songs</a></div>
+          <p class="tagline">Missouri roots. Timeless stories.</p>
+          <p class="subtag">Original country songs from the Bootheel, the Mississippi and the roads that lead home.</p>
+          <div class="hero-actions">
+            <a class="button listen-action" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♫</span> Listen on Apple Music</a>
+            <a class="hero-story-link" href="#sounds">Explore the songs <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="band-instruments" aria-label="Sikeston clock, weather, and visitors">
+  <section class="feature-band" id="featured" aria-labelledby="featured-title">
+    <div class="wrap featured-release">
+      <a class="feature-artwork" href="/songs/heckemeyer-hoodlums/" aria-label="Read about Heckemeyer Hoodlums">
+        <img src="https://i.ytimg.com/vi/hdM60zcJZg8/hqdefault.jpg" width="480" height="360" alt="Heckemeyer Hoodlums cover artwork" loading="lazy" decoding="async">
+      </a>
+      <div class="feature-copy">
+        <p class="kicker">Featured release</p>
+        <h2 id="featured-title">Heckemeyer Hoodlums</h2>
+        <p class="feature-quote">“You had cash, but we had us.”</p>
+        <p>Growing up on Crooked Creek Road, standing by your brothers, and never forgetting where you came from.</p>
+        <p class="feature-meta">Official music video · 4:05 · Explicit lyrics</p>
+        <div class="feature-actions">
+          <a class="button listen-action" href="https://youtu.be/hdM60zcJZg8" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Watch official video</a>
+          <a class="story-action" href="/songs/heckemeyer-hoodlums/">Read the story <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-deep" id="sounds" aria-labelledby="sounds-title">
+    <div class="wrap">
+    <div class="section-head">
+      <h2 id="sounds-title">Sounds of Southeast Missouri</h2>
+      <p>Find a song that speaks to you. Listen on Apple Music or read the story behind the lyrics.</p>
+    </div>
+    <div class="catalog-tools" id="catalog-tools" hidden>
+      <div class="catalog-search">
+        <label for="song-search">Find a song</label>
+        <input type="search" id="song-search" placeholder="Search titles or stories…" autocomplete="off">
+      </div>
+      <div class="catalog-filters" role="group" aria-label="Song collection">
+        <button type="button" data-collection="all" aria-pressed="true">All songs</button>
+        <button type="button" data-collection="sikeston" aria-pressed="false">Sikeston picks</button>
+      </div>
+      <p id="song-count" class="catalog-count" role="status" aria-live="polite"></p>
+    </div>
+    <p class="catalog-empty" id="catalog-empty" hidden>No matching songs. Try another title or choose All songs.</p>
+    <div class="song-grid" id="song-grid">
+      <article class="song-card" data-slug="sikeston">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/e9/b4/cae9b453-ccb6-a98f-834f-7d95c3c82078/96a86b24-8094-4204-87de-4948416f45d5.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Sikeston by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/sikeston/">Sikeston</a></h3>
+          <p class="meta">Country · 4:28 · November 28, 2026</p>
+          <p class="blurb">A hometown tribute to Sikeston, Missouri — white cotton, Bulldog lights, throwed rolls, and rodeo nights.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/sikeston/6840239883?i=6840239884" data-apple-song="sikeston" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/sikeston/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="feelin-alive-on-i-55">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/58/54/8f5854a5-0a12-b827-9cef-9fb2810e75e5/e41f4bac-731d-48bf-ace7-8a55e311016a.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Feelin’ Alive on I-55 by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/feelin-alive-on-i-55/">Feelin’ Alive on I-55</a></h3>
+          <p class="meta">Country · 3:55 · December 6, 2026 · Mild language</p>
+          <p class="blurb">One night on Interstate 55 between the Missouri Bootheel and St. Louis, and the long want to make it home.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/feelin-alive-on-i-55/6843719524?i=6843719525" data-apple-song="feelin-alive-on-i-55" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/feelin-alive-on-i-55/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="rain-aint-runnin-us-off">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/b4/d7/beb4d7fd-f5ef-538a-7ec3-33d5d3b47913/e35f438d-0b51-4803-8751-1f2b13b62fab.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Rain Ain’t Runnin’ Us Off by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/rain-aint-runnin-us-off/">Rain Ain’t Runnin’ Us Off</a></h3>
+          <p class="meta">Country · 3:32 · December 9, 2026 · Explicit</p>
+          <p class="blurb">A Saturday-night tailgate in Missouri cotton country. The rain comes down, and nobody leaves.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/rain-aint-runnin-us-off/6845279327?i=6845279328" data-apple-song="rain-aint-runnin-us-off" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/rain-aint-runnin-us-off/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="nobody-to-somebody">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/a3/76/f8a37679-7272-cdac-1773-8bc6c524505b/1966d313-4f0e-487d-9e2c-721e86568533.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Nobody to Somebody by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/nobody-to-somebody/">Nobody to Somebody</a></h3>
+          <p class="meta">Country · 4:02 · December 13, 2026</p>
+          <p class="blurb">A thank-you from Sikeston for the listeners, Apple Music, and ONCE Music Distribution.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/nobody-to-somebody/6846616568?i=6846616569" data-apple-song="nobody-to-somebody" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/nobody-to-somebody/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="bootheel-pickin">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/67/da/c067da1d-c69c-ff0f-b472-e24f97bd1e1a/b4476576-de3f-4919-8a8f-67e9bf101172.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Bootheel Pickin’ by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/bootheel-pickin/">Bootheel Pickin’</a></h3>
+          <p class="meta">Country · 5:07 · December 14, 2026</p>
+          <p class="blurb">A country song for the Missouri Bootheel, the cotton country of Southeast Missouri.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/bootheel-pickin/6847281984?i=6847281985" data-apple-song="bootheel-pickin" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/bootheel-pickin/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="rodeo-all-night-long">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/c9/ab/f0c9abe1-6031-756f-48c5-4b84c03c4a6b/336ca40b-52ae-466f-af3b-7a4ce5c75844.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Rodeo All Night Long by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/rodeo-all-night-long/">Rodeo All Night Long</a></h3>
+          <p class="meta">Country · 4:30 · December 9, 2026</p>
+          <p class="blurb">A country song for the Sikeston Jaycee Bootheel Rodeo and a long night in Southeast Missouri.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/rodeo-all-night-long/6845279611?i=6845279612" data-apple-song="rodeo-all-night-long" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/rodeo-all-night-long/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="mighty-muddy-mississippi">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2f/12/402f1231-5892-9e65-1878-7e60d32fe5b4/362d0016-b313-4f2c-98b8-ae4aa7c213b3.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Mighty Muddy Mississippi by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/mighty-muddy-mississippi/">Mighty Muddy Mississippi</a></h3>
+          <p class="meta">Country · 4:28 · November 30, 2026</p>
+          <p class="blurb">A Missouri tribute to the Mississippi River and to Mark Twain, from a boy with a pencil in a classroom.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/mighty-muddy-mississippi/6840834030?i=6840834031" data-apple-song="mighty-muddy-mississippi" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/mighty-muddy-mississippi/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="heres-to-the-underdog">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Here's To The Underdog by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/heres-to-the-underdog/">Here's To The Underdog</a></h3>
+          <p class="meta">Country · 3:40 · November 28, 2026</p>
+          <p class="blurb">A country anthem for the overlooked, the underestimated, and everyone who keeps fighting against the odds.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/heres-to-the-underdog/6840237796?i=6840237797" data-apple-song="heres-to-the-underdog" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/heres-to-the-underdog/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="missouri-moon">
+        <img src="/assets/img/missouri-moon.webp" width="400" height="400" alt="Cover art for Missouri Moon by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/missouri-moon/">Missouri Moon</a></h3>
+          <p class="meta">Country · 5:08 · December 6, 2026</p>
+          <p class="blurb">A Missouri country single by Blake Pierce, the Missouri Storyteller from Sikeston.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/missouri-moon-single/6843719437?ls=1" data-apple-song="missouri-moon" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/missouri-moon/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="nothing-new-under-the-sun">
+        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/cb/75/ebcb7513-3b48-d41e-c7bf-7e583bb38e7c/bbc00d9b-2b54-4358-9db1-0475e9da4f0b.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Nothing New Under the Sun by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/nothing-new-under-the-sun/">Nothing New Under the Sun</a></h3>
+          <p class="meta">Country · 4:24 · December 19, 2026</p>
+          <p class="blurb">A songwriter’s search for a new melody and an original idea in a world that keeps returning to the same human emotions.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://music.apple.com/us/album/nothing-new-under-the-sun-single/6849466621?ls=1" data-apple-song="nothing-new-under-the-sun" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
+            <a class="story-action" href="/songs/nothing-new-under-the-sun/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+      <article class="song-card" data-slug="heckemeyer-hoodlums">
+        <img src="https://i.ytimg.com/vi/hdM60zcJZg8/hqdefault.jpg" width="480" height="360" alt="Cover art for Heckemeyer Hoodlums by Blake Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/heckemeyer-hoodlums/">Heckemeyer Hoodlums</a></h3>
+          <p class="meta">Country · 4:05 · December 19, 2026 · Explicit</p>
+          <p class="blurb">A proud, gritty Missouri country story from Crooked Creek Road about growing up poor, standing by your brothers, and never forgetting where you came from. “You had cash, but we had us.”</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://youtu.be/hdM60zcJZg8" target="_blank" rel="noopener noreferrer">Watch Official Music Video</a>
+            <a class="story-action" href="/songs/heckemeyer-hoodlums/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <aside class="disclosure" aria-label="Music credits">
+    <p><strong>All lyrics and stories written by Blake Thomas Pierce.</strong> AI-assisted vocals and music. Music composed and produced by BTP Records.</p>
+  </aside>
+
+  <section class="band" aria-labelledby="apple-title">
+    <div class="wrap">
+    <div class="apple-banner">
+      <div>
+        <h2 id="apple-title">Hear Blake Pierce on Apple Music</h2>
+        <p>Favorite the artist, add these songs to your library, and keep the Bootheel on the road with you. Nothing plays until you press play.</p>
+      </div>
+      <a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Open Apple Music</a>
+    </div>
+    </div>
+  </section>
+
+<section class="band-instruments" id="hometown" aria-labelledby="hometown-title">
+    <div class="wrap hometown-heading"><h2 id="hometown-title">Back home in Sikeston</h2><p>The local time, weather and the people following the journey.</p></div>
     <div class="instruments">
     <article class="instrument clock" id="clock">
       <h2>Sikeston Time</h2>
@@ -321,169 +490,8 @@
       <p class="counter-status" id="visit-status">Syncing live counter</p>
       <p class="counter-unique">Unique visitors <strong id="unique-count">—</strong></p>
       <p class="sr-only" id="visit-live" aria-live="polite">Syncing live counter</p>
-      <p class="counter-note">A random id in this browser keeps a quick refresh from counting twice. Automated visits are skipped. The counter shows a dash until the live tally is confirmed.</p>
+      <p class="counter-note">A dash means the live tally is not available. Visits and unique browsers are not music streams.</p>
     </article>
-    </div>
-  </section>
-
-  <aside class="disclosure" aria-label="Music credits">
-    <p><strong>All lyrics and stories written by Blake Thomas Pierce.</strong></p>
-    <p>AI-assisted vocals and music.</p>
-    <p>Music composed and produced by BTP Records.</p>
-  </aside>
-
-  <section class="band band-deep" id="sounds" aria-labelledby="sounds-title">
-    <div class="wrap">
-    <div class="section-head">
-      <h2 id="sounds-title">Sounds of Southeast Missouri</h2>
-      <p>Country songs from Sikeston, the Bootheel, the Mississippi, and the stretch of I-55 that runs home. Listen on Apple Music, then come back for the stories and the lyrics. <a href="/southeast-missouri-country-storytelling/">Explore Southeast Missouri country storytelling.</a></p>
-    </div>
-    <div class="song-grid" id="song-grid">
-      <article class="song-card" data-slug="sikeston">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/e9/b4/cae9b453-ccb6-a98f-834f-7d95c3c82078/96a86b24-8094-4204-87de-4948416f45d5.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Sikeston by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/sikeston/">Sikeston</a></h3>
-          <p class="meta">Country · 4:28 · November 28, 2026</p>
-          <p class="blurb">A hometown tribute to Sikeston, Missouri — white cotton, Bulldog lights, throwed rolls, and rodeo nights.</p>
-          <div class="card-actions">
-            <a href="/songs/sikeston/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/sikeston/6840239883?i=6840239884" data-apple-song="sikeston" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="feelin-alive-on-i-55">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/58/54/8f5854a5-0a12-b827-9cef-9fb2810e75e5/e41f4bac-731d-48bf-ace7-8a55e311016a.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Feelin’ Alive on I-55 by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/feelin-alive-on-i-55/">Feelin’ Alive on I-55</a></h3>
-          <p class="meta">Country · 3:55 · December 6, 2026 · Mild language</p>
-          <p class="blurb">One night on Interstate 55 between the Missouri Bootheel and St. Louis, and the long want to make it home.</p>
-          <div class="card-actions">
-            <a href="/songs/feelin-alive-on-i-55/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/feelin-alive-on-i-55/6843719524?i=6843719525" data-apple-song="feelin-alive-on-i-55" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="rain-aint-runnin-us-off">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/be/b4/d7/beb4d7fd-f5ef-538a-7ec3-33d5d3b47913/e35f438d-0b51-4803-8751-1f2b13b62fab.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Rain Ain’t Runnin’ Us Off by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/rain-aint-runnin-us-off/">Rain Ain’t Runnin’ Us Off</a></h3>
-          <p class="meta">Country · 3:32 · December 9, 2026 · Explicit</p>
-          <p class="blurb">A Saturday-night tailgate in Missouri cotton country. The rain comes down, and nobody leaves.</p>
-          <div class="card-actions">
-            <a href="/songs/rain-aint-runnin-us-off/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/rain-aint-runnin-us-off/6845279327?i=6845279328" data-apple-song="rain-aint-runnin-us-off" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="nobody-to-somebody">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f8/a3/76/f8a37679-7272-cdac-1773-8bc6c524505b/1966d313-4f0e-487d-9e2c-721e86568533.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Nobody to Somebody by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/nobody-to-somebody/">Nobody to Somebody</a></h3>
-          <p class="meta">Country · 4:02 · December 13, 2026</p>
-          <p class="blurb">A thank-you from Sikeston for the listeners, Apple Music, and ONCE Music Distribution.</p>
-          <div class="card-actions">
-            <a href="/songs/nobody-to-somebody/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/nobody-to-somebody/6846616568?i=6846616569" data-apple-song="nobody-to-somebody" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="bootheel-pickin">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/67/da/c067da1d-c69c-ff0f-b472-e24f97bd1e1a/b4476576-de3f-4919-8a8f-67e9bf101172.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Bootheel Pickin’ by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/bootheel-pickin/">Bootheel Pickin’</a></h3>
-          <p class="meta">Country · 5:07 · December 14, 2026</p>
-          <p class="blurb">A country song for the Missouri Bootheel, the cotton country of Southeast Missouri.</p>
-          <div class="card-actions">
-            <a href="/songs/bootheel-pickin/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/bootheel-pickin/6847281984?i=6847281985" data-apple-song="bootheel-pickin" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="rodeo-all-night-long">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f0/c9/ab/f0c9abe1-6031-756f-48c5-4b84c03c4a6b/336ca40b-52ae-466f-af3b-7a4ce5c75844.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Rodeo All Night Long by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/rodeo-all-night-long/">Rodeo All Night Long</a></h3>
-          <p class="meta">Country · 4:30 · December 9, 2026</p>
-          <p class="blurb">A country song for the Sikeston Jaycee Bootheel Rodeo and a long night in Southeast Missouri.</p>
-          <div class="card-actions">
-            <a href="/songs/rodeo-all-night-long/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/rodeo-all-night-long/6845279611?i=6845279612" data-apple-song="rodeo-all-night-long" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="mighty-muddy-mississippi">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/40/2f/12/402f1231-5892-9e65-1878-7e60d32fe5b4/362d0016-b313-4f2c-98b8-ae4aa7c213b3.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Mighty Muddy Mississippi by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/mighty-muddy-mississippi/">Mighty Muddy Mississippi</a></h3>
-          <p class="meta">Country · 4:28 · November 30, 2026</p>
-          <p class="blurb">A Missouri tribute to the Mississippi River and to Mark Twain, from a boy with a pencil in a classroom.</p>
-          <div class="card-actions">
-            <a href="/songs/mighty-muddy-mississippi/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/mighty-muddy-mississippi/6840834030?i=6840834031" data-apple-song="mighty-muddy-mississippi" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="heres-to-the-underdog">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/39/1f/c5/391fc59e-8131-3ba3-573b-34aa419c4271/40e6c0dd-a7d0-4724-aae1-10ca461e6ba1.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Here's To The Underdog by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/heres-to-the-underdog/">Here's To The Underdog</a></h3>
-          <p class="meta">Country · 3:40 · November 28, 2026</p>
-          <p class="blurb">A country anthem for the overlooked, the underestimated, and everyone who keeps fighting against the odds.</p>
-          <div class="card-actions">
-            <a href="/songs/heres-to-the-underdog/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/heres-to-the-underdog/6840237796?i=6840237797" data-apple-song="heres-to-the-underdog" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="missouri-moon">
-        <img src="/assets/img/missouri-moon.webp" width="400" height="400" alt="Cover art for Missouri Moon by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/missouri-moon/">Missouri Moon</a></h3>
-          <p class="meta">Country · 5:08 · December 6, 2026</p>
-          <p class="blurb">A Missouri country single by Blake Pierce, the Missouri Storyteller from Sikeston.</p>
-          <div class="card-actions">
-            <a href="/songs/missouri-moon/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/missouri-moon-single/6843719437?ls=1" data-apple-song="missouri-moon" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="nothing-new-under-the-sun">
-        <img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/cb/75/ebcb7513-3b48-d41e-c7bf-7e583bb38e7c/bbc00d9b-2b54-4358-9db1-0475e9da4f0b.jpg/600x600bb.jpg" width="600" height="600" alt="Cover art for Nothing New Under the Sun by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/nothing-new-under-the-sun/">Nothing New Under the Sun</a></h3>
-          <p class="meta">Country · 4:24 · December 19, 2026</p>
-          <p class="blurb">A songwriter’s search for a new melody and an original idea in a world that keeps returning to the same human emotions.</p>
-          <div class="card-actions">
-            <a href="/songs/nothing-new-under-the-sun/">Song Story / Lyrics</a>
-            <a href="https://music.apple.com/us/album/nothing-new-under-the-sun-single/6849466621?ls=1" data-apple-song="nothing-new-under-the-sun" target="_blank" rel="noopener noreferrer">Listen on Apple Music</a>
-          </div>
-        </div>
-      </article>
-      <article class="song-card" data-slug="heckemeyer-hoodlums">
-        <img src="https://i.ytimg.com/vi/hdM60zcJZg8/hqdefault.jpg" width="480" height="360" alt="Cover art for Heckemeyer Hoodlums by Blake Pierce" loading="lazy" decoding="async">
-        <div class="body">
-          <h3><a href="/songs/heckemeyer-hoodlums/">Heckemeyer Hoodlums</a></h3>
-          <p class="meta">Country · 4:05 · December 19, 2026 · Explicit</p>
-          <p class="blurb">A proud, gritty Missouri country story from Crooked Creek Road about growing up poor, standing by your brothers, and never forgetting where you came from. “You had cash, but we had us.”</p>
-          <div class="card-actions">
-            <a href="/songs/heckemeyer-hoodlums/">Song Story / Lyrics</a>
-            <a href="https://youtu.be/hdM60zcJZg8" target="_blank" rel="noopener noreferrer">Watch Official Music Video</a>
-          </div>
-        </div>
-      </article>
-    </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="apple-title">
-    <div class="wrap">
-    <div class="apple-banner">
-      <div>
-        <h2 id="apple-title">Hear Blake Pierce on Apple Music</h2>
-        <p>Favorite the artist, add these songs to your library, and keep the Bootheel on the road with you. Nothing plays until you press play.</p>
-      </div>
-      <a class="button" href="https://music.apple.com/us/artist/blake-pierce/6840237429" data-apple-song="artist" target="_blank" rel="noopener noreferrer">Open Apple Music</a>
-    </div>
     </div>
   </section>
 
@@ -595,7 +603,7 @@
       <p>Before the songs, he spent decades in the heavy-duty truck industry — long days, practical problems, and a plain respect for working people. That life is in the writing: concrete details, real towns, and the feeling of coming home.</p>
       <p>The songs here are the Sounds of Southeast Missouri. Sikeston is a hometown tribute. Feelin’ Alive on I-55 runs the highway between the Bootheel and St. Louis. Rain Ain’t Runnin’ Us Off is a Saturday night when the weather will not clear the tailgate. Nobody to Somebody thanks the people who let a Sikeston story travel farther than he expected. Bootheel Pickin’ stays in that cotton country. Rodeo All Night Long belongs to the Sikeston Jaycee Bootheel Rodeo. Mighty Muddy Mississippi is a tribute to the river and to Mark Twain.</p>
       <p>Blake Thomas Pierce is not the mystery and thriller author who also uses the name Blake Pierce.</p>
-      <p>Missouri roots. Timeless stories.</p>
+      <p><a href="/southeast-missouri-country-storytelling/">Explore Southeast Missouri country storytelling</a></p>
     </div>
     </div>
   </section>
