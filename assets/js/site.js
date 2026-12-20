@@ -373,7 +373,7 @@
     if (live) live.textContent = `${total} counted visits. ${unique} unique visitors.`;
   }
 
-  function paintCounterWaiting() {
+  function paintCounterWaiting(unavailable = false) {
     const drums = $("visit-drums");
     const status = $("visit-status");
     const uniqueEl = $("unique-count");
@@ -383,14 +383,16 @@
     span.className = "drum dash";
     span.textContent = "—";
     drums.append(span);
-    if (status) status.textContent = "Syncing live counter";
+    if (status) status.textContent = unavailable ? "Live count unavailable" : "Syncing live counter";
+    const live = $("visit-live");
+    if (live) live.textContent = unavailable ? "Live visit tally is unavailable right now." : "Syncing live counter.";
     if (uniqueEl) uniqueEl.textContent = "—";
   }
 
   async function startCounter() {
     if (!$("visit-drums")) return;
     paintCounterWaiting();
-    if (!(await schemaReady())) return;
+    if (!(await schemaReady())) { paintCounterWaiting(true); return; }
     const keys = visitorKeys();
     try {
       const data = await rpc("btp_records_record_visit", {
@@ -400,12 +402,12 @@
         referrer: document.referrer || null
       });
       if (!data || data.ok === false || typeof data.total_visits !== "number") {
-        paintCounterWaiting();
+        paintCounterWaiting(true);
         return;
       }
       paintCounter(data.total_visits, data.unique_visitors);
     } catch (_) {
-      paintCounterWaiting();
+      paintCounterWaiting(true);
     }
   }
 
@@ -442,6 +444,8 @@
     img.alt = `Cover art for ${song.title} by Blake Pierce`;
     img.width = 600;
     img.height = 600;
+    img.loading = "lazy";
+    img.decoding = "async";
     const body = document.createElement("div");
     body.className = "body";
     const h3 = document.createElement("h3");
@@ -451,7 +455,7 @@
     h3.append(page);
     const meta = document.createElement("p");
     meta.className = "meta";
-    meta.textContent = [song.genre || "Country", song.duration_label, song.release_date].filter(Boolean).join(" · ");
+    meta.textContent = [song.genre || "Country", song.duration_label, song.release_date, song.explicit_flag === "explicit" ? "Explicit" : ""].filter(Boolean).join(" · ");
     const blurb = document.createElement("p");
     blurb.className = "blurb";
     blurb.textContent = song.blurb || "";
@@ -461,6 +465,7 @@
       const story = document.createElement("a");
       story.href = song.page_path;
       story.textContent = "Song Story / Lyrics";
+      story.className = "story-action";
       actions.append(story);
     }
     const listen = document.createElement("a");
@@ -469,7 +474,8 @@
     listen.rel = "noopener noreferrer";
     listen.dataset.appleSong = song.slug;
     listen.textContent = "Listen on Apple Music";
-    actions.append(listen);
+    listen.className = "listen-action";
+    actions.prepend(listen);
     body.append(h3, meta, blurb, actions);
     article.append(img, body);
     return article;
@@ -496,9 +502,92 @@
           next.append(songCard(song));
         }
       });
-      existing.forEach((node) => { node.hidden = true; });
+      // The featured video can precede Apple Music availability. Keep that static card visible until a verified store link is added.
+      existing.forEach((node) => {
+        if (node.dataset.slug === "heckemeyer-hoodlums") next.append(node);
+        else node.hidden = true;
+      });
       grid.replaceChildren(next);
-    } catch (_) { /* keep the static four-song catalog */ }
+      refreshCatalogFilter();
+    } catch (_) { /* keep the static catalog */ }
+  }
+
+  const sikestonPicks = new Set(["sikeston", "feelin-alive-on-i-55", "rain-aint-runnin-us-off", "nobody-to-somebody"]);
+  let catalogCollection = "all";
+
+  function normalized(value) {
+    return String(value).normalize("NFKD").toLowerCase()
+      .replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function refreshCatalogFilter() {
+    const grid = $("song-grid");
+    const search = $("song-search");
+    if (!grid || !search) return;
+    const query = normalized(search.value).split(/\s+/).filter(Boolean);
+    const cards = [...grid.querySelectorAll("article[data-slug]")];
+    let count = 0;
+    cards.forEach(card => {
+      const content = normalized(card.textContent + " " + card.dataset.slug);
+      const matches = (catalogCollection !== "sikeston" || sikestonPicks.has(card.dataset.slug))
+        && query.every(word => content.includes(word));
+      card.hidden = !matches;
+      if (matches) count++;
+    });
+    const result = $("song-count");
+    if (result) result.textContent = count + " of " + cards.length + " songs";
+    const empty = $("catalog-empty");
+    if (empty) empty.hidden = count !== 0;
+  }
+
+  function bindCatalogFilter() {
+    const tools = $("catalog-tools");
+    const search = $("song-search");
+    if (!tools || !search) return;
+    tools.hidden = false;
+    search.addEventListener("input", refreshCatalogFilter);
+    tools.querySelectorAll("[data-collection]").forEach(button => {
+      button.addEventListener("click", () => {
+        catalogCollection = button.dataset.collection;
+        tools.querySelectorAll("[data-collection]").forEach(peer => {
+          peer.setAttribute("aria-pressed", String(peer === button));
+        });
+        refreshCatalogFilter();
+      });
+    });
+    refreshCatalogFilter();
+  }
+
+  function bindMobileMenu() {
+    const button = document.querySelector(".menu-toggle");
+    const nav = $("primary-navigation");
+    if (!button || !nav) return;
+    const mobile = window.matchMedia("(max-width: 640px)");
+    function close() {
+      button.setAttribute("aria-expanded", "false");
+      nav.hidden = mobile.matches;
+    }
+    function resize() {
+      button.hidden = !mobile.matches;
+      close();
+    }
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      nav.hidden = !open;
+    });
+    nav.addEventListener("click", event => {
+      if (mobile.matches && event.target.closest("a")) close();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+        close();
+        button.focus();
+      }
+    });
+    if (mobile.addEventListener) mobile.addEventListener("change", resize);
+    else if (mobile.addListener) mobile.addListener(resize);
+    resize();
   }
 
   function bindAppleClicks() {
@@ -544,6 +633,8 @@
     track("song_view", slug);
   }
 
+  bindMobileMenu();
+  bindCatalogFilter();
   startClock();
   startWeather();
   startCounter();

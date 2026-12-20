@@ -1132,3 +1132,276 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 @media (max-width: 640px) {
   .site-header nav a.crossnav-tab { padding: 0.22rem 0.65rem; margin-left: 0; }
 }
+
+/* Keep the listening action prominent without changing the hometown design. */
+.hero-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.5rem .9rem; margin-top:1rem; }
+.hero-actions .button { min-height:44px; display:inline-flex; align-items:center; justify-content:center; }
+.hero-story-link { display:inline-flex; align-items:center; min-height:44px; text-underline-offset:.16em; font-weight:700; }
+.site-header nav a, .card-actions a { min-height:44px; display:inline-flex; align-items:center; }
+.lyrics pre { overflow-wrap:anywhere; }
+@media (max-width:640px) { .hero-actions { flex-direction:column; align-items:stretch; } .hero-story-link { justify-content:center; } }
+
+/* Home: a listening-first, responsive heritage design. */
+.home-page {
+  --home-dark: #241a14;
+  --home-paper: #fbf7ef;
+  --home-cream: #f2e8d5;
+  --home-gold: #e0bc79;
+  --home-muted: #705b49;
+  background: var(--home-paper);
+  background-image: none;
+}
+.home-page [hidden] { display: none !important; }
+.home-page .wrap { width: min(1200px, calc(100% - 3rem)); }
+.home-page .site-header {
+  background: #251b15;
+  padding: .7rem max(1.5rem,calc((100vw - 1200px)/2));
+  border-bottom: 1px solid #8e6d3e;
+  box-shadow: none;
+  gap: .5rem 1.25rem;
+}
+.home-page .brand { letter-spacing: .14em; font-size: 1rem; color: var(--home-gold); }
+.home-page .brand span { letter-spacing: .14em; font-size: .66rem; color: #e5d9c8; }
+.home-page .site-header nav { gap: .1rem 1.1rem; align-items: center; }
+.home-page .site-header nav a { font-size: 1rem; letter-spacing: 0; padding: 0 .25rem; color: #f8edda; }
+.home-page .site-header nav .crossnav-tab { background: transparent; color: var(--home-gold); border: 1px solid #9b7846; border-radius: 4px; padding: 0 .75rem; box-shadow: none; margin:0; }
+.home-page .site-header nav a:hover { color: var(--home-gold); }
+.home-page .site-header nav .crossnav-tab:hover { background: #483425; color: white; }
+.menu-toggle {
+  color: #fff4e2; background: #493426; border: 1px solid #967449;
+  font: inherit; font-weight: 600; border-radius: 5px; min-height: 44px; padding: .45rem .75rem;
+}
+.menu-toggle span { margin-left: .4rem; }
+.home-page .hero { background: #241a14; padding: 0; }
+.home-page .hero-frame {
+  grid-template-columns: minmax(0,1.18fr) minmax(0,1fr);
+  max-width: 1600px; margin: 0 auto; gap: 0; align-items: stretch;
+}
+.home-page .hero-photo {
+  height: 100%; min-height: 430px; width: 100%; aspect-ratio: auto; object-fit: cover;
+  object-position: center; border: 0; box-shadow: none;
+}
+.home-page .hero-lockup { min-width: 0; padding: 0; margin: 0; background: none; }
+.home-page .hero-plate {
+  padding: clamp(2rem,5vw,5rem) clamp(2rem,4.5vw,4.25rem);
+  border: 0; box-shadow: none;
+  background: radial-gradient(ellipse at 80% 0%, #503726, transparent 70%), linear-gradient(120deg,#302116,#241a14);
+  color: #fff5e4;
+  align-items: flex-start;
+}
+.home-page .hero-plate .eyebrow { font-size:.77rem; color: var(--home-gold); letter-spacing:.12em; margin-bottom:1rem; }
+.home-page .hero h1 { font-size: clamp(3.5rem,5.8vw,6.5rem); line-height:.95; margin:0; letter-spacing:-.045em; }
+.home-page .hero .identity { color: #f0d7ac; letter-spacing: .1em; font-size: clamp(1rem,1.65vw,1.35rem); margin-top:.7rem; }
+.home-page .hero .tagline { font-size:clamp(1.25rem,2.15vw,1.9rem); margin-top:1.5rem; font-weight:500; }
+.home-page .hero .subtag { color: #eadcc9; font-size:1.1rem; line-height:1.5; max-width:35ch; margin-top:.65rem; }
+.home-page .hero-actions { justify-content:flex-start; gap:.5rem .85rem; align-items:center; margin-top:1.6rem; }
+.home-page a.button, .home-page .listen-action {
+  border: 1px solid #d9b56f; color:#271a0d; background:#e4c384; box-shadow:none;
+  border-radius: 5px; text-decoration:none; font: inherit; font-weight: 700; letter-spacing: 0;
+  min-height: 48px; padding: .65rem .95rem; display:inline-flex; gap:.5rem; align-items:center; justify-content:center;
+}
+.home-page a.button:hover, .home-page .listen-action:hover { background:#f2d9a7; color:#20150d; }
+.home-page .hero-story-link { border:1px solid #a98758; border-radius:5px; padding:.65rem .95rem; gap:.6rem; min-height:48px; color:#fff1d9; text-decoration:none; }
+.home-page .hero-story-link:hover { background:#443124; color:white; }
+.home-page .feature-band { background:#eee0c7; padding:clamp(1.25rem,3.3vw,3rem) 0; border-block:1px solid #d1b88c; }
+.home-page .featured-release {
+  display:grid; grid-template-columns:minmax(160px,260px) 1fr; align-items:center; gap:clamp(1.15rem,3.5vw,3.25rem);
+}
+.feature-artwork { display:block; border-radius:6px; overflow:hidden; background:#211a13; box-shadow:0 10px 24px #3b2a1733; }
+.feature-artwork img { width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; }
+.home-page .feature-copy .kicker { color:#805b2d; letter-spacing:.13em; margin-bottom:.35rem; }
+.home-page .feature-copy h2 { font-family:var(--serif); font-weight:650; font-size:clamp(2rem,3.6vw,3.5rem); line-height:1.05; letter-spacing:-.03em; margin:0 0 .5rem; }
+.home-page .feature-copy p { margin:.25rem 0; color:#493a30; }
+.home-page .feature-copy .feature-quote { font-family:var(--serif); font-style:italic; font-size:1.25rem; color: #653d27; }
+.home-page .feature-meta { font-size:.9rem; color:#62462e; font-weight:600; }
+.home-page .feature-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1rem; margin-top:.95rem; }
+.home-page .story-action { color:#79472c; font-weight:700; font:inherit; font-weight:700; text-underline-offset:.2em; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; }
+.home-page #sounds { background:var(--home-paper); background-image:none; box-shadow:none; padding:clamp(2rem,4.5vw,4rem) 0; }
+.home-page #sounds .section-head { align-items:flex-start; gap:1rem; margin-bottom:1.6rem; }
+.home-page #sounds .section-head h2 { font-size:clamp(2rem,3.65vw,3.35rem); max-width:16ch; }
+.home-page #sounds .section-head p { max-width:36ch; }
+.catalog-tools {
+  display:flex; align-items:flex-end; flex-wrap:wrap; gap:.75rem 1rem; padding:1rem;
+  border:1px solid #d9c6a4; background:#f2ebdd; border-radius:8px; margin-bottom:1.5rem;
+}
+.catalog-search { min-width: min(100%,250px); flex:1; }
+.catalog-search label { display:block; font-size:.88rem; font-weight:700; margin:0 0 .3rem; }
+.catalog-search input {
+  width:100%; min-height:48px; padding:.6rem .85rem; font:inherit; color:#302116;
+  border:1px solid #95764d; border-radius:5px; background: #fffdf9;
+}
+.catalog-filters { display:flex; flex-wrap:wrap; gap:.45rem; }
+.catalog-filters button { min-height:48px; padding: .55rem .85rem; border-radius:5px; border:1px solid #96774e; color:#4f3924; background:#fffaf0; font:inherit; font-weight:600; cursor:pointer; }
+.catalog-filters button[aria-pressed=true] { background:#3b2b1e; color:#fff3de; border-color:#3b2b1e; }
+.catalog-count { margin:0; align-self:center; min-width:6.5rem; color:#604a36; font-size:.95rem; }
+.catalog-empty { padding:1.5rem; background:#f3e9d9; border-radius:6px; }
+.home-page .song-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.1rem; }
+.home-page .song-card { padding:0; background:#fffdf9; background-image:none; border:1px solid #d9c8ac; box-shadow:0 6px 18px #3420120b; border-radius:8px; transition:box-shadow .2s ease; }
+.home-page .song-card::before { display:none; }
+.home-page .song-card:hover { transform:none; box-shadow:0 8px 24px #34201222; }
+.home-page .song-card img { width:100%; aspect-ratio:1; height:auto; object-fit:contain; object-position:center; border:0; box-shadow:none; background:#291f18; transition:none; }
+.home-page .song-card:hover img { transform:none; }
+.home-page .song-card .body { padding:1rem; gap:.5rem; }
+.home-page .song-card h3 { font-size:1.28rem; line-height:1.15; }
+.home-page .song-card .meta { font-size:.84rem; color:#665545; line-height:1.35; }
+.home-page .song-card .blurb { color:#483d31; font-size:.98rem; line-height:1.5; }
+.home-page .card-actions { align-items:stretch; gap:.25rem; padding-top:.6rem; }
+.home-page .card-actions .listen-action { min-height:44px; font-size:.96rem; text-align:center; line-height:1.25; }
+.home-page .card-actions .story-action { font-family:var(--sans); font-size:.96rem; min-height:44px; letter-spacing:0; justify-content:center; }
+.home-page .disclosure { width:min(1100px,calc(100% - 3rem)); padding:.85rem 0; margin:.5rem auto 0; border:0; font-size:.94rem; }
+.home-page .disclosure::before,.home-page .disclosure::after { display:none; }
+.home-page .apple-banner { border:0; border-radius:7px; box-shadow:none; background:#322419; padding:clamp(1.2rem,3vw,2.4rem); }
+.home-page .band-instruments { background:#302218; padding:2.4rem 0; border-bottom:1px solid #8b6c40; box-shadow:none; }
+.hometown-heading { margin:0 auto 1.5rem; color:#fbf0db; }
+.hometown-heading h2 { font-family:var(--serif); font-size:clamp(1.85rem,3vw,2.6rem); line-height:1.1; margin:0 0 .3rem; }
+.hometown-heading p { margin:0; color:#e6d8c3; }
+.home-page .instruments { width:min(1200px,calc(100% - 3rem)); gap:1rem; align-items:center; }
+.home-page .weather,.home-page .counter { background:#fbf4e6; background-image:none; box-shadow:none; border:1px solid #c8aa72; padding:1.05rem; border-radius:7px; align-self:stretch; }
+.home-page .clock-stage { width: min(170px,100%); }
+.home-page .clock .plaque { margin-top:.4rem; }
+.home-page #biography { background:#f2e7d2; background-image:none; box-shadow:none; }
+.home-page #biography .kicker { color:#805b2d; }
+.home-page .site-footer { background:#241a14; border-top:1px solid #8d6f42; }
+.home-page #featured,.home-page #sounds,.home-page #hometown,.home-page #landmarks,.home-page #biography { scroll-margin-top:85px; }
+@media(max-width:1050px) {
+  .home-page .song-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-page .hero-photo { min-height:390px; }
+}
+@media(max-width:850px) {
+  .home-page .site-header { padding:.5rem 1rem; }
+  .home-page .site-header nav { gap:.15rem .65rem; }
+  .home-page .hero-frame { grid-template-columns:1fr; }
+  .home-page .hero-photo { aspect-ratio:16/8; height:auto; min-height:0; max-height:380px; object-fit:cover; }
+  .home-page .hero-plate { padding:1.8rem max(1.1rem,calc((100vw - 650px)/2)) 2rem; }
+  .home-page .hero h1 { font-size:clamp(3rem,8vw,5rem); }
+  .home-page .hero .tagline { margin-top:.9rem; }
+  .home-page .hero-actions { margin-top:1.2rem; }
+  .home-page .song-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-page .instruments { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-page .drum { width:1.25rem; font-size:1.25rem; }
+  .home-page .drums { gap:.15rem; padding-inline:.25rem; }
+}
+@media(max-width:640px) {
+  .home-page .wrap,.home-page .instruments { width:calc(100% - 2rem); }
+  .home-page .site-header { align-items:center; }
+  .home-page .site-header nav { width:100%; gap:.25rem; justify-content:flex-start; flex-wrap:wrap; }
+  .home-page .site-header nav a { min-height:44px; padding:0 .55rem; font-size:.98rem; }
+  .home-page .site-header nav .crossnav-tab { margin:0 .25rem; }
+  .home-page .brand { font-size:.9rem; }
+  .home-page .brand span { font-size:.62rem; }
+  .home-page .hero-photo { aspect-ratio:16/8.5; width:100%; max-height:260px; object-position:center; }
+  .home-page .hero-plate { padding:1.35rem 1rem 1.6rem; }
+  .home-page .hero-plate .eyebrow { font-size:.72rem; margin-bottom:.65rem; }
+  .home-page .hero h1 { font-size:clamp(2.9rem,11vw,4.4rem); }
+  .home-page .hero .identity { font-size:1.02rem; margin-top:.45rem; }
+  .home-page .hero .tagline { margin-top:.85rem; font-size:1.35rem; }
+  .home-page .hero .subtag { font-size:1rem; }
+  .home-page .hero-actions { width:100%; flex-direction:row; align-items:stretch; flex-wrap:wrap; margin-top:1rem; gap:.55rem; }
+  .home-page .hero-actions a { flex:1 1 100%; justify-content:center; font-size:1rem; }
+  .home-page .featured-release { grid-template-columns:minmax(100px,32%) 1fr; gap: .85rem; align-items:start; }
+  .feature-artwork { align-self:start; margin-top:.2rem; }
+  .home-page .feature-copy h2 { font-size:clamp(1.55rem,5.3vw,2.1rem); }
+  .home-page .feature-copy p { font-size:.95rem; line-height:1.4; }
+  .home-page .feature-copy .feature-quote { font-size:1.08rem; }
+  .home-page .feature-copy .feature-meta { font-size:.83rem; }
+  .home-page .feature-actions { align-items:stretch; gap:.15rem; }
+  .home-page .feature-actions a { width:100%; text-align:center; justify-content:center; font-size:.94rem; }
+  .home-page #sounds .section-head { flex-direction:column; gap:.85rem; }
+  .home-page #sounds .section-head h2 { max-width:none; }
+  .catalog-tools { gap:.65rem; margin-bottom:1rem; padding:.85rem; }
+  .catalog-search { flex-basis:100%; }
+  .catalog-filters { flex:1; }
+  .catalog-filters button { flex:1; font-size:.92rem; }
+  .catalog-count { min-width:0; font-size:.87rem; }
+  .home-page .song-grid { grid-template-columns:1fr; gap:.85rem; }
+  .home-page .song-card { display:grid; grid-template-columns:minmax(94px,31%) minmax(0,1fr); gap:0; }
+  .home-page .song-card img { align-self:start; border-radius:7px 0 6px 0; }
+  .home-page .song-card .body { padding:.8rem; gap:.4rem; }
+  .home-page .song-card h3 { font-size:1.25rem; overflow-wrap:anywhere; }
+  .home-page .song-card .blurb { font-size:.94rem; }
+  .home-page .card-actions .listen-action { font-size:.91rem; }
+  .home-page .instruments { grid-template-columns:1fr; }
+  .home-page .clock-stage { width:160px; }
+  .home-page .drum { width:1.65rem; font-size:1.65rem; }
+  .home-page .drums { gap:.28rem; padding-inline:.45rem; }
+  .home-page .disclosure { width:calc(100% - 2rem); }
+  .home-page .apple-banner { align-items:stretch; }
+  .home-page .apple-banner a { width:100%; }
+}
+@media(max-width:350px) {
+  .home-page .wrap,.home-page .instruments { width:calc(100% - 1.3rem); }
+  .home-page .featured-release { grid-template-columns:1fr; }
+  .feature-artwork { width:min(100%,250px); }
+  .home-page .song-card { grid-template-columns:1fr; }
+  .home-page .song-card img { width:100%; border-radius:7px 7px 0 0; }
+}
+/* Consistent primary treatment for both Apple Music and video destinations. */
+.home-page .card-actions a.listen-action {
+  background:#e4c384; color:#271a0d; border:1px solid #d9b56f;
+  font-family:var(--sans); font-weight:700; letter-spacing:0;
+  border-radius:5px; padding:.65rem .75rem; box-shadow:none; text-decoration:none;
+}
+.home-page .card-actions a.listen-action:hover { background:#f2d9a7; color:#20150d; }
+.home-page :focus-visible { outline: 3px solid #9b611e; outline-offset:3px; }
+.home-page .site-header :focus-visible,.home-page .hero :focus-visible,.home-page .apple-banner :focus-visible { outline-color:#fff0be; }
+@media (prefers-reduced-motion:reduce) { .home-page .song-card,.home-page a,.home-page button { transition:none; } }
+
+/* Signature Sikeston instruments: keep the real clock and counter near the top. */
+.home-page #hometown { padding:1rem 0; background:linear-gradient(100deg,#36261a,#261b13); }
+.home-page #hometown .instruments {
+  grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);
+  align-items:stretch; gap:.8rem;
+}
+.home-page #hometown .instrument {
+  min-width:0; border:1px solid #a78a53; border-radius:6px; padding:.65rem .8rem;
+  background:#f4e9d6; color:#392b1d; box-shadow:none;
+}
+.home-page #hometown .instrument h2 { color:#67471f; line-height:1.2; font-size:.7rem; letter-spacing:.13em; margin:0 0 .35rem; }
+.home-page #hometown .weather { grid-column:1; grid-row:1; }
+.home-page #hometown .clock { grid-column:2; grid-row:1; display:grid; grid-template-columns:minmax(70px,114px) minmax(0,1fr); align-items:center; text-align:left; gap:.15rem .6rem; }
+.home-page #hometown .clock h2 { grid-column:1/-1; text-align:center; }
+.home-page #hometown .clock-stage { width:100%; grid-column:1; grid-row:2; }
+.home-page #hometown .clock .plaque { grid-column:2; grid-row:2; border:0; background:transparent; box-shadow:none; width:100%; padding:0; margin:0; text-align:center; }
+.home-page #hometown .clock-day { font-weight:650; font-size:.98rem; }
+.home-page #hometown .clock-date { font-size:.8rem; }
+.home-page #hometown .clock-digital { font-size:clamp(1.1rem,1.8vw,1.65rem); line-height:1.25; margin:.15rem 0; white-space:nowrap; }
+.home-page #hometown .clock-place { font-size:.62rem; letter-spacing:.03em; }
+.home-page #hometown .counter { grid-column:3; grid-row:1; text-align:center; }
+.home-page #hometown .flap-housing { max-width:100%; padding:.28rem; margin:.1rem auto; }
+.home-page #hometown .drums { min-height:2.5rem; padding:.28rem .3rem; gap:.17rem; }
+.home-page #hometown .drum { width:clamp(1.1rem,2.2vw,1.5rem); height:1.95rem; font-size:1.3rem; }
+.home-page #hometown .plate-caption { display:none; }
+.home-page #hometown .counter-status,.home-page #hometown .counter-unique { margin:.18rem 0 0; font-size:.9rem; }
+.home-page #hometown .counter-note { margin:.15rem 0 0; font-size:.73rem; }
+.home-page #hometown .wx-icon { width:46px; height:46px; }
+.home-page #hometown .wx-row { gap:.55rem; }
+.home-page #hometown .wx-temp { font-size:1.95rem; }
+.home-page #hometown .wx-cond,.home-page #hometown .wx-range { font-size:.87rem; line-height:1.35; }
+.home-page #hometown .wx-updated,.home-page #hometown .wx-source { font-size:.75rem; line-height:1.3; }
+@media(max-width:850px) {
+  .home-page #hometown .instruments { gap:.55rem; }
+  .home-page #hometown .instrument { padding:.65rem .5rem; }
+  .home-page #hometown .clock { grid-template-columns:minmax(54px,85px) minmax(0,1fr); gap:.15rem .25rem; }
+  .home-page #hometown .clock-digital { font-size:1.15rem; }
+}
+@media(max-width:640px) {
+  .home-page #hometown { padding:.75rem 0; }
+  .home-page #hometown .instruments { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.55rem; }
+  .home-page #hometown .clock { grid-column:1; grid-row:1; display:flex; flex-direction:column; align-items:center; text-align:center; }
+  .home-page #hometown .clock-stage { width:min(75px,100%); }
+  .home-page #hometown .clock .plaque { margin:0; }
+  .home-page #hometown .clock-day,.home-page #hometown .clock-date { display:none; }
+  .home-page #hometown .clock-digital { margin:.3rem 0; font-size:1.08rem; }
+  .home-page #hometown .counter { grid-column:2; grid-row:1; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+  .home-page #hometown .counter-unique { font-size:.78rem; }
+  .home-page #hometown .counter-note { font-size:.7rem; }
+  .home-page #hometown .drums { gap:.1rem; padding:.25rem .2rem; }
+  .home-page #hometown .drum { width:1.08rem; font-size:1.03rem; height:1.65rem; }
+  .home-page #hometown .weather { grid-column:1/-1; grid-row:2; display:flex; align-items:center; flex-wrap:wrap; justify-content:center; gap:.3rem .65rem; }
+  .home-page #hometown .weather h2 { width:100%; margin:0; }
+  .home-page #hometown .weather .wx-icon { width:35px; height:35px; }
+  .home-page #hometown .wx-row { gap:.4rem; }
+  .home-page #hometown .wx-temp { font-size:1.45rem; }
+  .home-page #hometown .wx-range { margin:0; }
+  .home-page #hometown .wx-updated,.home-page #hometown .wx-source { margin:0; }
+}

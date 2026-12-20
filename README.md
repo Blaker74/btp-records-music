@@ -27,4 +27,8 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with eight approved songs and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
+The homepage ships with eleven approved songs (including the official video for a pending release) and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
+
+## Catalog synchronization
+
+The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. `assets/data/catalog.json` lists songs with a confirmed Apple Music link; the pending Heckemeyer Hoodlums video is displayed separately. When enabling the database catalog, use the seed at the end of the schema to add missing released songs without overwriting admin edits. Periodically verify store links through ONCE. Do not publish unverified lyrics.
