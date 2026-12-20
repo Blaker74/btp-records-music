@@ -11,7 +11,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://music.blakethomaspierce.com/memory-book/">
 <meta property="og:image" content="https://music.blakethomaspierce.com/assets/img/sikeston-cotton-farms-banner.jpg">
+<meta property="og:site_name" content="BTP Records">
+<meta property="og:image:alt" content="Southeast Missouri cotton fields and farmland">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Bootheel Memory Book | Sikeston &amp; Southeast Missouri">
+<meta name="twitter:description" content="Share and read first-hand memories of Sikeston and the Missouri Bootheel.">
+<meta name="twitter:image" content="https://music.blakethomaspierce.com/assets/img/sikeston-cotton-farms-banner.jpg">
 <meta name="theme-color" content="#3a2718">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +25,50 @@
 <link rel="stylesheet" href="/assets/css/site.css?v=20261219-2">
 <link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebPage","name":"The Bootheel Memory Book","description":"A moderated community guestbook for memories of Sikeston and Southeast Missouri.","url":"https://music.blakethomaspierce.com/memory-book/","inLanguage":"en","isPartOf":{"@id":"https://music.blakethomaspierce.com/#website"}}
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "The Bootheel Memory Book",
+      "description": "A moderated community guestbook for memories of Sikeston and Southeast Missouri.",
+      "url": "https://music.blakethomaspierce.com/memory-book/",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://music.blakethomaspierce.com/#website"
+      },
+      "@id": "https://music.blakethomaspierce.com/memory-book/#page",
+      "about": {
+        "@type": "Place",
+        "name": "Sikeston and Southeast Missouri"
+      },
+      "publisher": {
+        "@id": "https://music.blakethomaspierce.com/#label"
+      },
+      "breadcrumb": {
+        "@id": "https://music.blakethomaspierce.com/memory-book/#breadcrumbs"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://music.blakethomaspierce.com/memory-book/#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BTP Records",
+          "item": "https://music.blakethomaspierce.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bootheel Memory Book",
+          "item": "https://music.blakethomaspierce.com/memory-book/"
+        }
+      ]
+    }
+  ]
+}
 </script>
 </head>
 <body class="memory-page">
@@ -44,6 +92,7 @@
     <div class="memory-intro">
       <h2 id="sign-title">Leave your mark</h2>
       <p>Whether you still live here or moved away years ago, tell us what you remember. A childhood adventure, a homecoming, Friday night football, a favorite local business or a simple moment you never forgot.</p>
+      <p>The Bootheel Memory Book is a community collection of firsthand Southeast Missouri memories: growing up in Sikeston, local traditions, school days, family gatherings, cotton country and the places that shaped us. Browse our <a href="/southeast-missouri-country-storytelling/">Missouri country storytelling guide</a> for music inspired by life in the region.</p>
       <p class="memory-aside">Your words belong to you. You don't need an account, and your entry will appear only after review.</p>
     </div>
     <form id="memory-form">
