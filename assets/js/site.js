@@ -9,8 +9,7 @@
 
   const $ = (id) => document.getElementById(id);
 
-  function chicagoParts(date) {
-    const fmt = new Intl.DateTimeFormat("en-US", {
+  const chicagoFormatter = new Intl.DateTimeFormat("en-US", {
       timeZone: TZ,
       weekday: "long",
       year: "numeric",
@@ -21,8 +20,9 @@
       second: "2-digit",
       hourCycle: "h23"
     });
+  function chicagoParts(date) {
     const parts = {};
-    fmt.formatToParts(date).forEach((part) => {
+    chicagoFormatter.formatToParts(date).forEach((part) => {
       if (part.type !== "literal") parts[part.type] = part.value;
     });
     const hour = Number(parts.hour);
@@ -51,10 +51,14 @@
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lastDigital = "";
+    let lastSecond = -1;
+    let now;
+    let lastFrame = 0;
 
     const paint = () => {
       const dateNow = new Date();
-      const now = chicagoParts(dateNow);
+      const wholeSecond = Math.floor(dateNow.getTime()/1000);
+      if (wholeSecond !== lastSecond) { now = chicagoParts(dateNow); lastSecond = wholeSecond; }
       const fraction = reduce ? 0 : dateNow.getMilliseconds() / 1000;
       const second = now.second + fraction;
       if (now.digital !== lastDigital) {
@@ -73,8 +77,8 @@
       }
     };
 
-    const loop = () => {
-      paint();
+    const loop = (frame = 0) => {
+      if (!lastFrame || frame - lastFrame >= 32) { paint(); lastFrame = frame; }
       if (!reduce) requestAnimationFrame(loop);
     };
     loop();
@@ -389,8 +393,24 @@
     if (uniqueEl) uniqueEl.textContent = "—";
   }
 
+  function publicVisitPath() {
+    const path = location.pathname;
+    return path === "/" || path === "/index.html" || /^\/songs\/[a-z0-9-]+\/(?:index\.html)?$/.test(path) || /^\/(memory-book|southeast-missouri-country-storytelling)\/(?:index\.html)?$/.test(path);
+  }
+  function externalReferrer() {
+    try { const url = new URL(document.referrer); return url.origin === location.origin ? null : url.origin; } catch (_) { return null; }
+  }
+  function waitVisible() {
+    if (document.visibilityState === "visible") return Promise.resolve();
+    return new Promise(resolve => {
+      const check = () => { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange",check); resolve(); } };
+      document.addEventListener("visibilitychange",check);
+    });
+  }
   async function startCounter() {
-    if (!$("visit-drums")) return;
+    const hasCounter = Boolean($("visit-drums"));
+    if (!publicVisitPath() || (!hasCounter && navigator.webdriver)) return;
+    await waitVisible();
     paintCounterWaiting();
     if (!(await schemaReady())) { paintCounterWaiting(true); return; }
     const keys = visitorKeys();
@@ -399,7 +419,7 @@
         visitor_key: keys.visitor,
         session_key: keys.session,
         path: location.pathname || "/",
-        referrer: document.referrer || null
+        referrer: externalReferrer()
       });
       if (!data || data.ok === false || typeof data.total_visits !== "number") {
         paintCounterWaiting(true);
@@ -412,13 +432,13 @@
   }
 
   async function track(eventType, songSlug) {
-    if (!(await schemaReady())) return;
+    if (navigator.webdriver || document.visibilityState !== "visible" || !(await schemaReady())) return;
     const keys = visitorKeys();
     const body = JSON.stringify({
       event_type: eventType,
       song_slug: songSlug || null,
       path: location.pathname || "/",
-      referrer: document.referrer || null,
+      referrer: externalReferrer(),
       visitor_key: keys.visitor
     });
     try {
@@ -441,6 +461,10 @@
     article.dataset.slug = song.slug;
     const img = document.createElement("img");
     img.src = song.artwork_url;
+    if (/^https:\/\/is\d+-ssl\.mzstatic\.com\/.*\/600x600bb\.jpg$/.test(song.artwork_url)) {
+      img.srcset = [240,360,600].map(w => song.artwork_url.replace("600x600bb.jpg", `${w}x${w}bb.jpg`) + ` ${w}w`).join(", ");
+      img.sizes = "(max-width: 350px) 92vw, (max-width: 640px) 31vw, (max-width: 850px) 46vw, (max-width: 1050px) 31vw, 285px";
+    }
     img.alt = `Cover art for ${song.title} by Blake Pierce`;
     img.width = 600;
     img.height = 600;
@@ -593,7 +617,7 @@
   function bindAppleClicks() {
     document.addEventListener("click", (event) => {
       const link = event.target.closest("a[data-apple-song]");
-      if (!link) return;
+      if (!link || !event.isTrusted) return;
       track("apple_click", link.dataset.appleSong);
     });
   }
@@ -633,6 +657,11 @@
     track("song_view", slug);
   }
 
+  // Preserve original artwork if an optional smaller CDN variant is unavailable.
+  document.addEventListener("error", event => {
+    const img = event.target;
+    if (img instanceof HTMLImageElement && img.hasAttribute("srcset")) { img.removeAttribute("srcset"); img.removeAttribute("sizes"); }
+  }, true);
   bindMobileMenu();
   bindCatalogFilter();
   startClock();

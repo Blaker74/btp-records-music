@@ -40,3 +40,7 @@ The public guestbook is at `/memory-book/`. Apply `supabase/bootheel_memory_book
 ## Search discovery
 
 The sitemap lists 14 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
+
+
+### Phase two: December 20, 2026
+Responsive WebP hometown imagery and original-image fallbacks; Apple CDN responsive cover sizes. Memory Book topic filters are keyword-based, nonexclusive, and search approved records only; submissions and moderation are unchanged. Public visit tracking now covers homepage, song landing pages, Memory Book and storytelling guide, with existing server deduplication. Browser visibility and trusted Apple clicks reduce automated engagement; metrics are estimates, not independently verified human identities.

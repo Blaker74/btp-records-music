@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=20261219-2">
-<link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
+<link rel="stylesheet" href="/assets/css/memory-book.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,7 +79,7 @@
 </header>
 <main id="main">
 <section class="memory-hero">
-  <img src="/assets/img/sikeston-cotton-farms-banner.jpg" width="1280" height="720" alt="Cotton fields and farmland at sunset in Southeast Missouri" fetchpriority="high">
+  <img src="/assets/img/sikeston-cotton-farms-banner.jpg" srcset="/assets/img/sikeston-cotton-farms-banner-640.webp 640w, /assets/img/sikeston-cotton-farms-banner-960.webp 960w, /assets/img/sikeston-cotton-farms-banner-1280.webp 1280w" sizes="100vw" width="1280" height="720" alt="Cotton fields and farmland at sunset in Southeast Missouri" fetchpriority="high">
   <div class="memory-hero-copy">
     <p class="memory-kicker">Sikeston · Southeast Missouri</p>
     <h1>The Bootheel Memory Book</h1>
@@ -111,8 +111,19 @@
       <noscript><p>Enable JavaScript to submit a memory or read the community entries.</p></noscript>
     </form>
   </section>
+  <section class="memory-topics" aria-labelledby="memory-topics-title">
+  <h2 id="memory-topics-title">Explore Bootheel memories by topic</h2>
+  <p>These themes invite firsthand memories from Sikeston, Heckemeyer Acres and the towns of Southeast Missouri.</p>
+  <div class="memory-topic-grid"><article id="topic-childhood"><h3><a href="#read-memories" data-memory-topic="childhood">Childhood &amp; neighborhoods</a></h3><p>Share the roads, neighborhoods, friendships and adventures of growing up in the Bootheel.</p></article>
+<article id="topic-shops"><h3><a href="#read-memories" data-memory-topic="shops">Shops &amp; restaurants</a></h3><p>Remember the stores, diners, soda fountains, bakeries and other gathering places you miss.</p></article>
+<article id="topic-schools"><h3><a href="#read-memories" data-memory-topic="schools">Schools &amp; sports</a></h3><p>Tell us about school days, ballgames, Bulldog pride and high school traditions.</p></article>
+<article id="topic-farms"><h3><a href="#read-memories" data-memory-topic="farms">Farms &amp; working life</a></h3><p>Recall cotton fields, harvests, trucking, farm work and the people who kept the region going.</p></article>
+<article id="topic-traditions"><h3><a href="#read-memories" data-memory-topic="traditions">Family &amp; hometown traditions</a></h3><p>Share rodeo memories, church gatherings, holidays, homecomings and family traditions.</p></article>
+<article id="topic-places"><h3><a href="#read-memories" data-memory-topic="places">Places &amp; local stories</a></h3><p>Remember distinctive landmarks, river towns, local legends and everyday life across Southeast Missouri.</p></article></div>
+  </section>
   <section id="read-memories" class="memory-gallery" aria-labelledby="read-title">
     <div class="memory-gallery-heading"><div><h2 id="read-title">Stories from home</h2><p>Memories shared by the people of Sikeston and Southeast Missouri.</p></div><a href="#sign-memory">Share yours ↑</a></div>
+    <form id="memory-filters" class="memory-filters" hidden><label for="memory-search">Search memories<input type="search" id="memory-search" maxlength="80" placeholder="Name, town or keyword"></label><label for="memory-topic">Topic<select id="memory-topic"><option value="">All topics</option><option value="childhood">Childhood &amp; neighborhoods</option><option value="shops">Shops &amp; restaurants</option><option value="schools">Schools &amp; sports</option><option value="farms">Farms &amp; working life</option><option value="traditions">Family &amp; hometown traditions</option><option value="places">Places &amp; local stories</option></select></label><button type="submit" class="memory-button">Search</button><button type="button" id="memory-clear" class="memory-outline">Clear</button><p>Topics are matched by keywords in approved stories; a memory may match more than one topic.</p></form>
     <p id="memory-gallery-status" role="status" aria-live="polite">Loading approved memories…</p>
     <div id="memory-entries" class="memory-entries"></div>
     <button id="memory-more" type="button" class="memory-outline" hidden>Load more memories</button>
@@ -121,6 +132,7 @@
 </div>
 </main>
 <footer class="site-footer"><p>© 2026 Blake Thomas Pierce · BTP Records · Sikeston, Missouri</p><p>Community stories belong to their contributors. Music and original song lyrics by Blake Thomas Pierce.</p><p><a href="/">Return to BTP Records</a> · <a href="https://blakethomaspierce.com/">BTP Multiverse</a></p></footer>
-<script src="/assets/js/memory-book.js?v=1" defer></script>
+<script src="/assets/js/memory-book.js?v=2" defer></script>
+<script src="/assets/js/site.js?v=20261220-2" defer></script>
 </body>
 </html>

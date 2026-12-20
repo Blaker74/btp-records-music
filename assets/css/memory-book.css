@@ -69,3 +69,17 @@
  .memory-fields { grid-template-columns:1fr; }
  .memory-gallery-heading { align-items:flex-start; flex-direction:column; gap:.5rem; }
 }
+
+/* Memory topics and approved-only search. */
+.memory-topics { margin:2rem 0; scroll-margin-top:90px; }
+.memory-topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:.8rem; }
+.memory-topic-grid article { background:#fffaf0; border:1px solid #d4bd93; border-top:3px solid #b18b4d; border-radius:6px; padding:1rem; }
+.memory-topic-grid h3 { margin:0 0 .4rem; font:620 1.2rem/1.25 var(--serif); }
+.memory-topic-grid p { margin:0; color:#614d37; }
+.memory-topic-grid a { color:#51351e; text-underline-offset:.15em; }
+.memory-filters { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto; gap:.65rem; align-items:end; margin:1rem 0; }
+.memory-filters[hidden] { display:none; }
+.memory-filters label { display:grid; gap:.3rem; font-weight:700; }
+.memory-filters input,.memory-filters select { min-width:0; width:100%; min-height:44px; padding:.55rem; font:inherit; color:#342012; background:#fffaf0; border:1px solid #aa8e5d; border-radius:4px; }
+.memory-filters p { grid-column:1/-1; margin:0; font-size:.9rem; color:#614d37; }
+@media(max-width:680px){.memory-filters { grid-template-columns:1fr 1fr; }.memory-filters label { grid-column:1/-1; }}

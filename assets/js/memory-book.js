@@ -42,14 +42,32 @@
       return response;
     } finally { clearTimeout(timer); }
   }
+  const filters = $("memory-filters");
+  const search = $("memory-search");
+  const topic = $("memory-topic");
+  const topicWords = {"childhood":["childhood","kids","grew up","growing up","heckemeyer","crooked creek","neighborhood","acres"],"shops":["shop","store","restaurant","cafe","donut","soda","riggs","tradewinds","houchins","lambert","bakery","diner"],"schools":["school","football","basketball","bulldog","teacher","classroom","baseball","graduation"],"farms":["cotton","farm","harvest","tractor","truck","field","work","factory"],"traditions":["rodeo","church","family","holiday","christmas","homecoming","parade","parents","grandma","grandpa"],"places":["river","mississippi","landmark","sikeston","bootheel","town","cape girardeau","local legend"]};
+  let generation = 0;
+  function activeFilters() {
+    // Only plain words reach the PostgREST filter grammar; no operators or wildcards from user text.
+    const phrase = search.value.normalize("NFKC").replace(/[^\p{L}\p{N}\s]/gu," ").replace(/\s+/g," ").trim().slice(0,80);
+    const words = topicWords[topic.value] || [];
+    const clauses = [];
+    if (phrase) clauses.push("or(" + ["display_name","hometown","era","story"].map(field=>field+".ilike.*"+phrase+"*").join(",") + ")");
+    if (words.length) clauses.push("or(" + words.flatMap(word=>["story","hometown","era"].map(field=>field+".ilike.*"+word+"*")).join(",") + ")");
+    return clauses.length ? "(" + clauses.join(",") + ")" : "";
+  }
   async function loadEntries() {
     if (loading) return;
     loading = true;
+    const current = generation;
     more.disabled = true;
     galleryStatus.textContent = "Loading approved memories…";
     try {
-      const query = "?select=id,display_name,hometown,era,story,created_at&status=eq.approved&order=created_at.desc,id.desc&limit=" + (pageSize + 1) + "&offset=" + offset;
-      const rows = await (await request(base + query)).json();
+      const params = new URLSearchParams({select:"id,display_name,hometown,era,story,created_at",status:"eq.approved",order:"created_at.desc,id.desc",limit:String(pageSize+1),offset:String(offset)});
+      const query = activeFilters();
+      if (query) params.set("and",query);
+      const rows = await (await request(base + "?" + params)).json();
+      if (current !== generation) return;
       if (!Array.isArray(rows)) throw new Error("Invalid response");
       rows.slice(0,pageSize).forEach(row => {
         const article = node("article","","memory-entry");
@@ -59,13 +77,22 @@
       offset += Math.min(rows.length,pageSize);
       more.hidden = rows.length <= pageSize;
       more.textContent = "Load more memories";
-      galleryStatus.textContent = offset ? offset + (offset === 1 ? " memory" : " memories") + " shown." : "No approved memories yet. Be the first to share a story.";
+      galleryStatus.textContent = offset ? offset + (offset===1 ? " memory" : " memories") + " shown." : query ? "No approved memories match this search. Try another topic or keyword." : "No approved memories yet. Be the first to share a story.";
     } catch (_) {
+      if (current !== generation) return;
       galleryStatus.textContent = "Memories couldn't be loaded. Please try again.";
       more.hidden = false;
       more.textContent = "Try again";
-    } finally { loading = false; more.disabled = false; }
+    } finally { if (current === generation) { loading=false; more.disabled=false; } }
   }
+  function resetGallery() {
+    generation++; loading=false; offset=0; list.replaceChildren(); more.hidden=true; loadEntries();
+  }
+  filters.hidden=false;
+  filters.addEventListener("submit",event=>{event.preventDefault();resetGallery();});
+  topic.addEventListener("change",resetGallery);
+  $("memory-clear").addEventListener("click",()=>{search.value="";topic.value="";resetGallery();});
+  document.querySelectorAll("[data-memory-topic]").forEach(link=>link.addEventListener("click",()=>{topic.value=link.dataset.memoryTopic;search.value="";resetGallery();}));
   story.addEventListener("input",count);
   more.addEventListener("click",loadEntries);
   form.addEventListener("submit", async event => {
