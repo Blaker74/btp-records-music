@@ -1,0 +1,60 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/indexnow.yml'
+      - 'index.html'
+      - 'songs/**'
+      - 'memory-book/**'
+      - 'southeast-missouri-country-storytelling/**'
+      - 'sitemap.xml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: btp-records-indexnow
+  cancel-in-progress: true
+jobs:
+  notify:
+    if: github.repository == 'Blaker74/btp-records-music' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for published public pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://music.blakethomaspierce.com
+          key=9ecf74d5340c14e5077429181923ff12
+          for i in {1..12}; do
+            if curl -fsS --max-time 10 "$base/$key.txt" | grep -Fxq "$key" &&
+               curl -fsS --max-time 10 "$base/" | cmp -s index.html - &&
+               curl -fsS --max-time 10 "$base/memory-book/" | cmp -s memory-book/index.html - &&
+               curl -fsS --max-time 10 "$base/sitemap.xml" | cmp -s sitemap.xml -; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Deployment not confirmed; rerun after Pages publishes."
+          exit 1
+      - name: Submit only public sitemap URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from urllib.parse import urlsplit
+          host = "music.blakethomaspierce.com"
+          key = "9ecf74d5340c14e5077429181923ff12"
+          urls = [e.text.strip() for e in ET.parse("sitemap.xml").findall(".//{*}loc") if e.text]
+          assert urls and all(urlsplit(u).netloc == host and urlsplit(u).scheme == "https" and not urlsplit(u).path.startswith("/admin") for u in urls)
+          with open("/tmp/indexnow.json", "w") as f:
+              json.dump({"host":host,"key":key,"keyLocation":f"https://{host}/{key}.txt","urlList":urls}, f)
+          print(f"Submitting {len(urls)} public URLs")
+          PY
+          status=$(curl -sS --max-time 30 -o /tmp/indexnow-response -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data-binary @/tmp/indexnow.json https://api.indexnow.org/indexnow)
+          echo "IndexNow HTTP $status"
+          cat /tmp/indexnow-response
+          case "$status" in 200|202) exit 0;; *) exit 1;; esac
