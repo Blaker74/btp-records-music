@@ -32,3 +32,7 @@ The homepage ships with eleven approved songs (including the official video for 
 ## Catalog synchronization
 
 The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. `assets/data/catalog.json` lists songs with a confirmed Apple Music link; the pending Heckemeyer Hoodlums video is displayed separately. When enabling the database catalog, use the seed at the end of the schema to add missing released songs without overwriting admin edits. Periodically verify store links through ONCE. Do not publish unverified lyrics.
+
+## Bootheel Memory Book
+
+The public guestbook is at `/memory-book/`. Apply `supabase/bootheel_memory_book.sql` once using a migration. Visitors can submit their own memories (no login); all entries start pending. Row-level security exposes only approved entries, and only confirmed BTP Records allowlisted owner accounts can update status. Open the existing `/admin/` dashboard and use the Memory Book review panel to approve, reject, or unpublish entries; no new account is required. The Supabase table editor also supports moderation. Basic length constraints, link/email filters and a global submission ceiling protect against common spam, but are not a complete bot-defense solution. No email address or precise location is requested. Do not approve entries containing private details, accusations or unauthorized third-party information. Contributors retain their stories; the form grants permission for public display only, not reuse in music or other media.

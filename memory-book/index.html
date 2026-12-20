@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bootheel Memory Book | Sikeston &amp; Southeast Missouri Stories | BTP Records</title>
+<meta name="description" content="Sign the Bootheel Memory Book, share your hometown memories of Sikeston and Southeast Missouri, and read stories from the people who call the Bootheel home.">
+<link rel="canonical" href="https://music.blakethomaspierce.com/memory-book/">
+<meta property="og:title" content="The Bootheel Memory Book — Every hometown has a story">
+<meta property="og:description" content="Sign our community guestbook and share the memories that make Sikeston and Southeast Missouri feel like home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://music.blakethomaspierce.com/memory-book/">
+<meta property="og:image" content="https://music.blakethomaspierce.com/assets/img/sikeston-cotton-farms-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3a2718">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261219-2">
+<link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"The Bootheel Memory Book","description":"A moderated community guestbook for memories of Sikeston and Southeast Missouri.","url":"https://music.blakethomaspierce.com/memory-book/","inLanguage":"en","isPartOf":{"@id":"https://music.blakethomaspierce.com/#website"}}
+</script>
+</head>
+<body class="memory-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="/">BTP Records <span>Missouri Storyteller</span></a>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/#sounds">Music</a><a href="/#landmarks">Sikeston</a><a href="#sign-memory" aria-current="page">Sign the book</a></nav>
+</header>
+<main id="main">
+<section class="memory-hero">
+  <img src="/assets/img/sikeston-cotton-farms-banner.jpg" width="1280" height="720" alt="Cotton fields and farmland at sunset in Southeast Missouri" fetchpriority="high">
+  <div class="memory-hero-copy">
+    <p class="memory-kicker">Sikeston · Southeast Missouri</p>
+    <h1>The Bootheel Memory Book</h1>
+    <p>Every hometown has a story. What's yours?</p>
+    <div class="memory-hero-actions"><a class="memory-button" href="#sign-memory">Sign the Memory Book</a><a class="memory-outline" href="#read-memories">Read hometown memories</a></div>
+  </div>
+</section>
+<div class="memory-wrap">
+  <section class="memory-form-panel" id="sign-memory" aria-labelledby="sign-title">
+    <div class="memory-intro">
+      <h2 id="sign-title">Leave your mark</h2>
+      <p>Whether you still live here or moved away years ago, tell us what you remember. A childhood adventure, a homecoming, Friday night football, a favorite local business or a simple moment you never forgot.</p>
+      <p class="memory-aside">Your words belong to you. You don't need an account, and your entry will appear only after review.</p>
+    </div>
+    <form id="memory-form">
+      <div class="memory-fields">
+        <label for="memory-name">Name or nickname<input id="memory-name" name="display_name" required maxlength="60" autocomplete="nickname" placeholder="How you want to sign the book"></label>
+        <label for="memory-town">Hometown<input id="memory-town" name="hometown" required minlength="2" maxlength="80" autocomplete="address-level2" placeholder="Sikeston, MO"></label>
+      </div>
+      <label for="memory-era">When was it? <span class="memory-optional">(optional)</span><input id="memory-era" name="era" maxlength="60" placeholder="1980s, rodeo season, last summer…"></label>
+      <label for="memory-story">Your memory<textarea id="memory-story" name="story" required minlength="20" maxlength="2000" rows="7" placeholder="I remember when…" aria-describedby="memory-count memory-rules"></textarea></label>
+      <div id="memory-count" class="memory-count">0 / 2,000 characters</div>
+      <p class="memory-rules" id="memory-rules">Keep it respectful and firsthand. Do not include addresses, phone numbers, emails, links, private details about children or other people, or accusations. Use a nickname if you prefer privacy.</p>
+      <div class="memory-honeypot" hidden><label>Leave blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <label class="memory-consent"><input id="memory-consent" type="checkbox" required> <span>I wrote this memory and give BTP Records permission to display it publicly with my chosen name and hometown if approved. The story remains mine.</span></label>
+      <button id="memory-submit" type="submit" class="memory-button" disabled>Submit for review</button>
+      <p id="memory-form-status" role="status" aria-live="polite"></p>
+      <noscript><p>Enable JavaScript to submit a memory or read the community entries.</p></noscript>
+    </form>
+  </section>
+  <section id="read-memories" class="memory-gallery" aria-labelledby="read-title">
+    <div class="memory-gallery-heading"><div><h2 id="read-title">Stories from home</h2><p>Memories shared by the people of Sikeston and Southeast Missouri.</p></div><a href="#sign-memory">Share yours ↑</a></div>
+    <p id="memory-gallery-status" role="status" aria-live="polite">Loading approved memories…</p>
+    <div id="memory-entries" class="memory-entries"></div>
+    <button id="memory-more" type="button" class="memory-outline" hidden>Load more memories</button>
+  </section>
+  <aside class="memory-music"><div><h2>Listen to the stories in song</h2><p>Explore original music inspired by Southeast Missouri and the roads that lead home.</p></div><a class="memory-button" href="/#sounds">Explore BTP Records</a></aside>
+</div>
+</main>
+<footer class="site-footer"><p>© 2026 Blake Thomas Pierce · BTP Records · Sikeston, Missouri</p><p>Community stories belong to their contributors. Music and original song lyrics by Blake Thomas Pierce.</p><p><a href="/">Return to BTP Records</a> · <a href="https://blakethomaspierce.com/">BTP Multiverse</a></p></footer>
+<script src="/assets/js/memory-book.js?v=1" defer></script>
+</body>
+</html>

@@ -96,6 +96,7 @@
   function signOut(message) {
     const current = token;
     token = null;
+    $("memory-admin-list")?.replaceChildren();
     $("dashboard").hidden = true;
     $("login-panel").hidden = false;
     $("password").value = "";
@@ -341,6 +342,80 @@
     list.append(songEditor({ genre: "Country", is_active: true }, true));
   }
 
+  let memoryPage = 0;
+  let memoryBusy = false;
+  const memoryPageSize = 30;
+  function memoryNode(tag, value, className) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    node.textContent = value;
+    return node;
+  }
+  async function loadMemories(reset = true) {
+    if (!token || memoryBusy) return;
+    const sessionToken = token;
+    const filter = $("memory-admin-filter");
+    const status = $("memory-admin-status");
+    const list = $("memory-admin-list");
+    const more = $("memory-admin-more");
+    if (reset) { memoryPage = 0; list.replaceChildren(); }
+    memoryBusy = true;
+    filter.disabled = true;
+    $("memory-admin-refresh").disabled = true;
+    more.disabled = true;
+    status.textContent = "Loading memories…";
+    try {
+      const state = filter.value;
+      if (!["pending","approved","rejected"].includes(state)) throw new Error("filter");
+      const rows = await api("/rest/v1/btp_records_memories?select=id,display_name,hometown,era,story,status,created_at&status=eq." + state + "&order=created_at.desc,id.desc&limit=" + (memoryPageSize + 1) + "&offset=" + (memoryPage * memoryPageSize), {token: sessionToken});
+      if (token !== sessionToken) return;
+      if (!Array.isArray(rows)) throw new Error("response");
+      rows.slice(0, memoryPageSize).forEach(row => {
+        const entry = document.createElement("article");
+        entry.className = "memory-review";
+        entry.append(memoryNode("h3", row.display_name), memoryNode("p", [row.hometown,row.era,new Date(row.created_at).toLocaleDateString("en-US")].filter(Boolean).join(" · ")), memoryNode("p", row.story, "memory-text"));
+        const actions = state === "pending" ? [["Approve & publish","approved"],["Reject","rejected"]] : state === "approved" ? [["Unpublish","rejected"]] : [["Approve & publish","approved"]];
+        for (const [label,next] of actions) {
+          const b = memoryNode("button", label);
+          b.type = "button";
+          b.className = next === "approved" ? "" : "secondary";
+          b.addEventListener("click", async () => {
+            if (!token || memoryBusy) return;
+            if (next === "approved" && !confirm("Publish this memory publicly with the contributor’s chosen name and hometown?")) return;
+            const activeToken = token;
+            const buttons = entry.querySelectorAll("button");
+            buttons.forEach(x => x.disabled = true);
+            status.textContent = "Saving review…";
+            try {
+              const result = await api("/rest/v1/btp_records_memories?id=eq." + encodeURIComponent(row.id) + "&status=eq." + state + "&select=id,status", {method:"PATCH",token:activeToken,headers:{Prefer:"return=representation"},body:JSON.stringify({status:next})});
+              if (token !== activeToken) return;
+              if (!Array.isArray(result) || result.length !== 1 || result[0].status !== next) throw new Error("not updated");
+              await loadMemories();
+              if (token === activeToken) status.textContent = next === "approved" ? "Memory published." : "Memory is not public.";
+            } catch (_) {
+              if (token === activeToken) status.textContent = "Could not save. Refresh and verify the entry; sign in again if needed.";
+            } finally { buttons.forEach(x => x.disabled = false); }
+          });
+          entry.append(b);
+        }
+        list.append(entry);
+      });
+      more.hidden = rows.length <= memoryPageSize;
+      if (rows.length > memoryPageSize) memoryPage += 1;
+      status.textContent = list.children.length ? list.children.length + " entries shown." : "No entries in this category yet.";
+    } catch (_) {
+      if (token === sessionToken) status.textContent = "Could not load memories. Try refreshing or sign in again.";
+    } finally {
+      memoryBusy = false;
+      filter.disabled = false;
+      $("memory-admin-refresh").disabled = false;
+      more.disabled = false;
+    }
+  }
+  $("memory-admin-filter").addEventListener("change", () => loadMemories());
+  $("memory-admin-refresh").addEventListener("click", () => loadMemories());
+  $("memory-admin-more").addEventListener("click", () => loadMemories(false));
+
   async function refresh() {
     const overview = await rpc("btp_records_admin_overview", {}, token);
     if (!overview || overview.ok === false) {
@@ -390,6 +465,7 @@
       const songs = await rpc("btp_records_admin_songs", {}, token);
       renderSongs((songs && songs.songs) || []);
       say("Signed in. A refresh will ask you to sign in again.");
+      await loadMemories();
     } catch (error) {
       if (next) api("/auth/v1/logout?scope=local", { method: "POST", token: next }).catch(() => {});
       if (missingSchema(error)) {

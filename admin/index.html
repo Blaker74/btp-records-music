@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
 </head>
 <body class="admin">
 <a class="skip" href="#main">Skip to content</a>
@@ -52,6 +53,16 @@ on conflict (email) do nothing;</pre>
   <section id="dashboard" hidden>
     <p class="status" id="dash-status" role="status"></p>
     <button id="logout" type="button" class="secondary">Sign out</button>
+    <section class="block" id="memory-moderation">
+      <h2>Bootheel Memory Book</h2>
+      <p class="note">Review each submission before sharing it publicly. Reject private details, spam, accusations and content the contributor does not own. Approved memories can be unpublished at any time.</p>
+      <label>Show entries <select id="memory-admin-filter"><option value="pending">Awaiting review</option><option value="approved">Published</option><option value="rejected">Not published</option></select></label>
+      <button type="button" id="memory-admin-refresh" class="secondary">Refresh memories</button>
+      <p id="memory-admin-status" role="status"></p>
+      <div id="memory-admin-list"></div>
+      <button type="button" id="memory-admin-more" class="secondary" hidden>Load more</button>
+      <p><a href="/memory-book/" target="_blank" rel="noopener noreferrer">View the public Memory Book</a></p>
+    </section>
     <div class="stat-grid">
       <article>
         <h2>Total visits</h2>
@@ -103,6 +114,6 @@ on conflict (email) do nothing;</pre>
     </section>
   </section>
 </main>
-<script src="/assets/js/admin.js" defer></script>
+<script src="/assets/js/admin.js?v=20261219-memory1" defer></script>
 </body>
 </html>
