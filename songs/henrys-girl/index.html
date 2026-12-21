@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261221-2">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221-3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,6 +155,13 @@
     </div>
   </header>
   <article class="song-layout">
+    <div class="song-player" id="player">
+      <h2 id="player-title">Full track</h2>
+      <video controls playsinline preload="metadata" poster="/assets/img/henrys-girl.webp" width="1280" height="720" aria-labelledby="player-title">
+        <source src="/assets/video/henrys-girl.mp4" type="video/mp4">
+        Your browser does not support the video player. <a href="/assets/video/henrys-girl.mp4">Download Henry's Girl</a>.
+      </video>
+    </div>
     <div class="cover-col">
       <img src="/assets/img/henrys-girl.webp" width="800" height="800" alt="Cover art for Henry's Girl by Blake Pierce">
       <p class="meta">Country · 6:02 · December 20, 2026</p>
@@ -193,13 +200,6 @@
         <li><a href="/songs/heres-to-the-underdog/">Here's To The Underdog</a></li>
         <li><a href="/songs/nothing-new-under-the-sun/">Nothing New Under the Sun</a></li>
       </ul>
-    </div>
-    <div class="song-player" id="player">
-      <h2 id="player-title">Full track</h2>
-      <video controls playsinline preload="metadata" poster="/assets/img/henrys-girl.webp" width="1280" height="720" aria-labelledby="player-title">
-        <source src="/assets/video/henrys-girl.mp4" type="video/mp4">
-        Your browser does not support the video player. <a href="/assets/video/henrys-girl.mp4">Download Henry's Girl</a>.
-      </video>
     </div>
   </article>
 </main>

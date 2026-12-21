@@ -1224,8 +1224,9 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
   background:#211a13; border:1px solid #c8aa72; border-radius:6px;
   box-shadow:0 10px 24px #3b2a1733;
 }
-.song-player { margin-top:.35rem; }
+.song-player { margin-top:0; scroll-margin-top:5.5rem; }
 .song-player h2 { margin-top:0; }
+.feature-player { scroll-margin-top:5.5rem; }
 .home-page .feature-copy .kicker { color:#805b2d; letter-spacing:.13em; margin-bottom:.35rem; }
 .home-page .feature-copy h2 { font-family:var(--serif); font-weight:650; font-size:clamp(2rem,3.6vw,3.5rem); line-height:1.05; letter-spacing:-.03em; margin:0 0 .5rem; }
 .home-page .feature-copy p { margin:.25rem 0; color:#493a30; }
