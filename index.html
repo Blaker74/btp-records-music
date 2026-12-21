@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/sikeston-entrance-hero-960.webp" imagesrcset="/assets/img/sikeston-entrance-hero-640.webp 640w, /assets/img/sikeston-entrance-hero-960.webp 960w, /assets/img/sikeston-entrance-hero-1280.webp 1280w" imagesizes="(max-width: 850px) 100vw, 55vw">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261221-1">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261221-2">
 <link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
 <script type="application/ld+json">
 {
@@ -357,7 +357,7 @@
         </div>
       </div>
     </div>
-    <div class="wrap featured-release">
+    <div class="wrap featured-release has-player">
       <a class="feature-artwork" href="/songs/henrys-girl/" aria-label="Read about Henry's Girl">
         <img class="square-cover" src="/assets/img/henrys-girl.webp" width="800" height="800" alt="Henry's Girl cover artwork" loading="lazy" decoding="async">
       </a>
@@ -365,11 +365,18 @@
         <p class="kicker">Featured release</p>
         <h2 id="henrys-girl-title">Henry's Girl</h2>
         <p>A country song by Blake Pierce, the Missouri Storyteller from Sikeston.</p>
-        <p class="feature-meta">YouTube Short · 1:00 · December 20, 2026</p>
+        <p class="feature-meta">Full track · 6:02 · December 20, 2026</p>
         <div class="feature-actions">
-          <a class="button listen-action" href="https://youtube.com/shorts/v4SLnUOKP3M" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Watch on YouTube</a>
+          <a class="button listen-action" href="#henrys-girl-player"><span aria-hidden="true">▶</span> Play full track</a>
+          <a class="story-action" href="https://youtube.com/shorts/v4SLnUOKP3M" target="_blank" rel="noopener noreferrer">Watch Short on YouTube</a>
           <a class="story-action" href="/songs/henrys-girl/">Read the story <span aria-hidden="true">→</span></a>
         </div>
+      </div>
+      <div class="feature-player" id="henrys-girl-player">
+        <video controls playsinline preload="metadata" poster="/assets/img/henrys-girl.webp" width="1280" height="720" aria-label="Henry's Girl full track by Blake Pierce">
+          <source src="/assets/video/henrys-girl.mp4" type="video/mp4">
+          Your browser does not support the video player. <a href="/assets/video/henrys-girl.mp4">Download Henry's Girl</a>.
+        </video>
       </div>
     </div>
   </section>
@@ -529,10 +536,10 @@
         <img src="/assets/img/henrys-girl.webp" width="800" height="800" alt="Cover art for Henry's Girl by Blake Pierce" loading="lazy" decoding="async">
         <div class="body">
           <h3><a href="/songs/henrys-girl/">Henry's Girl</a></h3>
-          <p class="meta">Country · 1:00 · December 20, 2026</p>
-          <p class="blurb">A country song by Blake Pierce, the Missouri Storyteller from Sikeston. Watch the official YouTube Short from BTP Records.</p>
+          <p class="meta">Country · 6:02 · December 20, 2026</p>
+          <p class="blurb">A country song by Blake Pierce, the Missouri Storyteller from Sikeston. Play the full 6:02 track on this site.</p>
           <div class="card-actions">
-            <a class="listen-action" href="https://youtube.com/shorts/v4SLnUOKP3M" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            <a class="listen-action" href="/songs/henrys-girl/#player">Play full track</a>
             <a class="story-action" href="/songs/henrys-girl/">Song Story / Lyrics</a>
           </div>
         </div>
