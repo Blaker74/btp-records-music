@@ -996,6 +996,7 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 
 .cover-col img {
   width: 100%;
+  height: auto;
   border: 1px solid var(--brass);
   box-shadow: 0 0 0 6px var(--parchment), 0 0 0 7px var(--brass-light), var(--shadow);
 }
