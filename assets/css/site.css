@@ -1092,7 +1092,6 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 }
 
 @media (max-width: 640px) {
-  .song-player, .feature-player { scroll-margin-top: 11rem; }
   .site-header { padding: 0.5rem 0.75rem; }
   .brand { font-size: 0.78rem; }
   .site-header nav { gap: 0.2rem 0.6rem; }
@@ -1228,6 +1227,9 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 .song-player { margin-top:0; scroll-margin-top:5.5rem; }
 .song-player h2 { margin-top:0; }
 .feature-player { scroll-margin-top:5.5rem; }
+@media (max-width: 640px) {
+  .song-player, .feature-player { scroll-margin-top: 11rem; }
+}
 .home-page .feature-copy .kicker { color:#805b2d; letter-spacing:.13em; margin-bottom:.35rem; }
 .home-page .feature-copy h2 { font-family:var(--serif); font-weight:650; font-size:clamp(2rem,3.6vw,3.5rem); line-height:1.05; letter-spacing:-.03em; margin:0 0 .5rem; }
 .home-page .feature-copy p { margin:.25rem 0; color:#493a30; }
