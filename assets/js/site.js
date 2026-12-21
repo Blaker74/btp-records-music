@@ -526,9 +526,9 @@
           next.append(songCard(song));
         }
       });
-      // The featured video can precede Apple Music availability. Keep that static card visible until a verified store link is added.
+      // Featured videos can precede Apple Music availability. Keep those static cards visible until a verified store link is added.
       existing.forEach((node) => {
-        if (node.dataset.slug === "heckemeyer-hoodlums") next.append(node);
+        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "henrys-girl") next.append(node);
         else node.hidden = true;
       });
       grid.replaceChildren(next);
