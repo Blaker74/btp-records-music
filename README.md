@@ -27,11 +27,11 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with thirteen approved songs (including official videos or Shorts for pending releases) and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
+The homepage ships with fourteen approved songs (including official videos or Shorts for pending releases such as Long Live the Western King) and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
 
 ## Catalog synchronization
 
-The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. `assets/data/catalog.json` lists songs with a confirmed Apple Music link; pending videos such as Heckemeyer Hoodlums, Henry's Girl, and Missouri Dark Knight are displayed separately. When enabling the database catalog, use the seed at the end of the schema to add missing released songs without overwriting admin edits. Periodically verify store links through ONCE. Do not publish unverified lyrics.
+The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. `assets/data/catalog.json` lists songs with a confirmed Apple Music link; pending videos such as Heckemeyer Hoodlums, Henry's Girl, Missouri Dark Knight, and Long Live the Western King are displayed separately. When enabling the database catalog, use the seed at the end of the schema to add missing released songs without overwriting admin edits. Periodically verify store links through ONCE. Do not publish unverified lyrics.
 
 ## Bootheel Memory Book
 
@@ -39,7 +39,7 @@ The public guestbook is at `/memory-book/`. Apply `supabase/bootheel_memory_book
 
 ## Search discovery
 
-The sitemap lists 16 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
+The sitemap lists 17 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
 
 
 ### Phase two: December 20, 2026
