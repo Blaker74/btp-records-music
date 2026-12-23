@@ -1426,3 +1426,100 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
   .home-page #hometown .wx-range { margin:0; }
   .home-page #hometown .wx-updated,.home-page #hometown .wx-source { margin:0; }
 }
+
+/* Heckemeyer Hoodlums main attraction + Sikeston #2 feature (Dec 22, 2026) */
+.home-page .hh-feature {
+  position:relative; isolation:isolate; overflow:hidden; color:#f6ead6;
+  background-color:#1b120c;
+  background-image:
+    radial-gradient(ellipse at 18% 30%, rgba(214,128,52,.38), transparent 55%),
+    radial-gradient(ellipse at 90% 90%, rgba(120,50,24,.35), transparent 55%),
+    linear-gradient(160deg, #2c1c12 0%, #1b120c 55%, #120b07 100%);
+  padding:clamp(1.6rem,4vw,3.6rem) 0 clamp(1.8rem,4vw,3.4rem);
+  border-bottom:3px solid var(--brass);
+}
+.home-page .hh-feature::before {
+  content:""; position:absolute; inset:-8%; z-index:-1; pointer-events:none;
+  background:url("/assets/img/heckemeyer-hoodlums-640.webp") center/cover no-repeat;
+  filter:blur(38px) saturate(1.15); opacity:.28;
+}
+.home-page .hh-grid {
+  display:grid; grid-template-columns:minmax(0,440px) minmax(0,1fr);
+  grid-template-areas:"art text" "video video";
+  gap:clamp(1.2rem,3vw,3rem) clamp(1.5rem,4vw,3.5rem); align-items:center;
+}
+.home-page .hh-art { grid-area:art; }
+.home-page .hh-text { grid-area:text; min-width:0; }
+.home-page .hh-head { grid-area:head; }
+.home-page .hh-copy { grid-area:copy; }
+.home-page .hh-video { grid-area:video; scroll-margin-top:5.5rem; }
+.home-page .hh-cover {
+  display:block; border-radius:8px; overflow:hidden; background:#120b07;
+  border:1px solid #d4b16a; box-shadow:0 0 0 6px rgba(27,18,12,.7), 0 26px 60px rgba(0,0,0,.6);
+}
+.home-page .hh-cover img { display:block; width:100%; height:auto; aspect-ratio:1; }
+.home-page .hh-kicker {
+  margin:0 0 .8rem; display:flex; flex-wrap:wrap; align-items:center; gap:.6rem;
+  text-transform:uppercase; letter-spacing:.2em; font-size:.8rem; font-weight:700; color:#e4c384;
+}
+.home-page .hh-badge {
+  background:linear-gradient(180deg,#f2d9a7,#d4b16a); color:#241609; letter-spacing:.16em;
+  padding:.32rem .7rem; border-radius:3px; box-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+.home-page .hh-head h2 {
+  font-family:var(--serif); font-weight:700; margin:0; line-height:.95; letter-spacing:-.035em;
+  font-size:clamp(2.9rem,6.4vw,5.6rem); color:#fbeed6; text-shadow:0 3px 18px rgba(0,0,0,.45);
+}
+.home-page .hh-byline { margin:.7rem 0 0; color:#d9c3a0; font-weight:600; letter-spacing:.02em; }
+.home-page .hh-quote { font-family:var(--serif); font-style:italic; font-size:clamp(1.35rem,2.2vw,1.9rem); color:#f0c979; margin:1rem 0 .4rem; }
+.home-page .hh-story { margin:.3rem 0; color:#efe1cb; font-size:clamp(1.02rem,1.3vw,1.18rem); line-height:1.55; max-width:58ch; }
+.home-page .hh-meta { margin:.7rem 0 0; color:#d2bb98; font-size:.92rem; font-weight:600; }
+.home-page .hh-explicit { white-space:nowrap; border:1px solid #d2bb98; border-radius:3px; padding:.05rem .35rem; font-size:.82rem; }
+.home-page .hh-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.3rem; }
+.home-page .hh-actions .button {
+  min-height:54px; padding:.8rem 1.35rem; border-radius:6px; font-size:1.08rem; font-weight:700;
+  text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+}
+.home-page .hh-primary { background:linear-gradient(180deg,#f6dfa9,#d9b466); color:#21150a; border:1px solid #f2d9a7; box-shadow:0 8px 22px rgba(0,0,0,.4); }
+.home-page .hh-primary:hover { background:#fbe8bd; color:#160d06; }
+.home-page .hh-secondary { background:rgba(255,241,217,.06); color:#fbeed6; border:1px solid #d4b16a; }
+.home-page .hh-secondary:hover { background:rgba(255,241,217,.16); color:#fff; }
+.home-page .hh-links { display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; margin-top:.9rem; }
+.home-page .hh-links a { color:#f0dcb8; font-weight:700; text-underline-offset:.2em; min-height:44px; display:inline-flex; align-items:center; gap:.35rem; }
+.home-page .hh-links a:hover { color:#fff; }
+.home-page .hh-video-label { margin:0 0 .55rem; text-transform:uppercase; letter-spacing:.2em; font-size:.76rem; font-weight:700; color:#e4c384; }
+.home-page .hh-video-frame {
+  width:min(100%,980px); margin-inline:auto; aspect-ratio:16/9; background:#000;
+  border:1px solid #c8aa72; border-radius:8px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.55);
+}
+.home-page .hh-video-frame iframe { display:block; width:100%; height:100%; border:0; }
+
+.home-page .sikeston-feature { background:#eee0c7; padding:clamp(1.25rem,3vw,2.4rem) 0; border-bottom:1px solid #d1b88c; }
+.home-page .sikeston-release { display:grid; grid-template-columns:minmax(140px,240px) 1fr; align-items:center; gap:clamp(1.1rem,3vw,2.6rem); }
+.home-page .sikeston-release .feature-copy h2 { font-size:clamp(2rem,3.6vw,3.1rem); }
+
+@media (max-width:850px) {
+  .home-page .hh-grid { grid-template-columns:1fr; grid-template-areas:"text" "video"; }
+  .home-page .hh-text { display:contents; }
+  .home-page .hh-grid { grid-template-areas:"head" "art" "copy" "video"; }
+  .home-page .hh-head { text-align:center; }
+  .home-page .hh-kicker { justify-content:center; }
+  .home-page .hh-cover { width:min(100%,420px); margin-inline:auto; }
+}
+@media (max-width:640px) {
+  .home-page .hh-feature { padding:1.3rem 0 1.6rem; }
+  .home-page .hh-grid { gap:1rem; }
+  .home-page .hh-video { scroll-margin-top:11rem; }
+  .home-page .hh-kicker { font-size:.72rem; letter-spacing:.14em; margin-bottom:.55rem; }
+  .home-page .hh-head h2 { font-size:clamp(2.6rem,12.5vw,3.6rem); }
+  .home-page .hh-cover { width:min(100%,330px); }
+  .home-page .hh-actions { flex-direction:column; align-items:stretch; gap:.6rem; }
+  .home-page .hh-actions .button { width:100%; }
+  .home-page .sikeston-release { grid-template-columns:minmax(100px,34%) 1fr; gap:.9rem; align-items:start; }
+  .home-page .sikeston-release .feature-copy h2 { font-size:clamp(1.7rem,6vw,2.2rem); }
+  .home-page .sikeston-release .feature-actions { align-items:stretch; gap:.15rem; }
+  .home-page .sikeston-release .feature-actions a { width:100%; justify-content:center; text-align:center; }
+}
+@media (max-width:350px) {
+  .home-page .sikeston-release { grid-template-columns:1fr; }
+}
