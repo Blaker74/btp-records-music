@@ -528,7 +528,7 @@
       });
       // Featured videos can precede Apple Music availability. Keep those static cards visible until a verified store link is added.
       existing.forEach((node) => {
-        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "henrys-girl" || node.dataset.slug === "missouri-dark-knight" || node.dataset.slug === "long-live-the-western-king") next.append(node);
+        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "henrys-girl" || node.dataset.slug === "missouri-dark-knight" || node.dataset.slug === "long-live-the-western-king" || node.dataset.slug === "bring-me-back-to-the-80s") next.append(node);
         else node.hidden = true;
       });
       grid.replaceChildren(next);
