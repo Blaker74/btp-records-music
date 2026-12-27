@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://music.blakethomaspierce.com/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://music.blakethomaspierce.com/southeast-missouri-country-storytelling/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -121,6 +121,26 @@
       <video:live>no</video:live>
       <video:tag>80s nostalgia</video:tag>
       <video:tag>country rock</video:tag>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://music.blakethomaspierce.com/songs/livin-on-the-faultline/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/livin-on-the-faultline-poster.webp</video:thumbnail_loc>
+      <video:title>Livin' on the Faultline</video:title>
+      <video:description>Livin' on the Faultline is a Missouri country song by Blake Thomas Pierce about life on the New Madrid fault in the Missouri Bootheel of southeast Missouri. Watch the official music video.</video:description>
+      <video:content_loc>https://music.blakethomaspierce.com/assets/video/livin-on-the-faultline.mp4</video:content_loc>
+      <video:duration>291</video:duration>
+      <video:publication_date>2026-12-27</video:publication_date>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://music.blakethomaspierce.com/">Blake Pierce – BTP Records</video:uploader>
+      <video:live>no</video:live>
+      <video:tag>New Madrid fault</video:tag>
+      <video:tag>Missouri Bootheel</video:tag>
+      <video:tag>southeast Missouri</video:tag>
     </video:video>
   </url>
   <url>
