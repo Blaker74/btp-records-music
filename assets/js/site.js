@@ -515,8 +515,9 @@
       const existing = new Map();
       grid.querySelectorAll("[data-slug]").forEach((node) => existing.set(node.dataset.slug, node));
       const next = document.createDocumentFragment();
+      const removedSlugs = new Set(["nothing-new-under-the-sun", "henrys-girl", "long-live-the-western-king", "dry-your-eyes"]);
       songs.forEach((song) => {
-        if (!song || !song.slug || !song.apple_url) return;
+        if (!song || !song.slug || !song.apple_url || removedSlugs.has(song.slug)) return;
         const node = existing.get(song.slug);
         if (node) {
           node.hidden = false;
@@ -528,7 +529,7 @@
       });
       // Featured videos can precede Apple Music availability. Keep those static cards visible until a verified store link is added.
       existing.forEach((node) => {
-        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "henrys-girl" || node.dataset.slug === "missouri-dark-knight" || node.dataset.slug === "long-live-the-western-king" || node.dataset.slug === "bring-me-back-to-the-80s" || node.dataset.slug === "livin-on-the-faultline" || node.dataset.slug === "dry-your-eyes") next.append(node);
+        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "missouri-dark-knight" || node.dataset.slug === "bring-me-back-to-the-80s" || node.dataset.slug === "livin-on-the-faultline") next.append(node);
         else node.hidden = true;
       });
       grid.replaceChildren(next);

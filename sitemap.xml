@@ -61,19 +61,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://music.blakethomaspierce.com/songs/nothing-new-under-the-sun/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://music.blakethomaspierce.com/songs/heckemeyer-hoodlums/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://music.blakethomaspierce.com/songs/henrys-girl/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -83,26 +71,6 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://music.blakethomaspierce.com/songs/long-live-the-western-king/</loc>
-    <lastmod>2026-12-24</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-    <video:video>
-      <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/long-live-the-western-king.webp</video:thumbnail_loc>
-      <video:title>Long Live the Western King — Clint Eastwood Tribute Song</video:title>
-      <video:description>Watch Blake Pierce’s 5:23 original country-rock tribute to Clint Eastwood. Remember the Western King, discover the story, and read the written lyrics.</video:description>
-      <video:content_loc>https://music.blakethomaspierce.com/assets/video/long-live-the-western-king.mp4</video:content_loc>
-      <video:duration>323</video:duration>
-      <video:publication_date>2026-12-23</video:publication_date>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://music.blakethomaspierce.com/">Blake Pierce – BTP Records</video:uploader>
-      <video:live>no</video:live>
-      <video:tag>Clint Eastwood tribute</video:tag>
-      <video:tag>outlaw country</video:tag>
-      <video:tag>Western country rock</video:tag>
-    </video:video>
   </url>
   <url>
     <loc>https://music.blakethomaspierce.com/songs/bring-me-back-to-the-80s/</loc>
@@ -141,26 +109,6 @@
       <video:tag>New Madrid fault</video:tag>
       <video:tag>Mississippi River</video:tag>
       <video:tag>southeast Missouri</video:tag>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://music.blakethomaspierce.com/songs/dry-your-eyes/</loc>
-    <lastmod>2026-12-29</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <video:video>
-      <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/dry-your-eyes-poster.webp</video:thumbnail_loc>
-      <video:title>Dry Your Eyes (It's Just AI)</video:title>
-      <video:description>Dry Your Eyes (It's Just AI) is a country rap song by Blake Thomas Pierce, the Missouri Storyteller, answering critics of AI-assisted music. Watch the official music video.</video:description>
-      <video:content_loc>https://music.blakethomaspierce.com/assets/video/dry-your-eyes.mp4</video:content_loc>
-      <video:duration>208</video:duration>
-      <video:publication_date>2026-12-28</video:publication_date>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://music.blakethomaspierce.com/">Blake Pierce – BTP Records</video:uploader>
-      <video:live>no</video:live>
-      <video:tag>country rap</video:tag>
-      <video:tag>AI-assisted music</video:tag>
-      <video:tag>Missouri Storyteller</video:tag>
     </video:video>
   </url>
   <url>
