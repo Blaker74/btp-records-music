@@ -27,11 +27,19 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with thirteen approved songs (including official videos or Shorts for pending releases such as Livin' on the Faultline) and falls back to them if the catalog cannot be loaded. After the schema is applied, `/admin/` can add, edit, reorder, hide, or remove songs without a code change. A new song still needs a static page under `songs/` when verified lyrics are ready.
+The homepage ships with one approved song, Heckemeyer Hoodlums, as its main attraction. The public catalog is the static list of cards in the homepage's #song-grid. Older songs retained in the Supabase database are not displayed. /admin/ remains available for the visitor dashboard and Memory Book moderation.
+
+### Adding a song
+
+1. Copy songs/heckemeyer-hoodlums/index.html to songs/<slug>/index.html and replace its content, metadata, JSON-LD and body data attribute.
+2. Add the song's cover and other media under assets/.
+3. In index.html, fill in the commented second-featured template immediately after the Heckemeyer Hoodlums main attraction, and add a card to #song-grid at the commented card slot.
+4. Add the song to the homepage JSON-LD ItemList and update its numberOfItems. Also add it to the storytelling guide's song list and JSON-LD, and to sitemap.xml. The Heckemeyer Hoodlums page has a comment where a "More from the Bootheel" list can be restored.
+5. If the song has a confirmed Apple Music link, add it to assets/data/catalog.json.
 
 ## Catalog synchronization
 
-The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. `assets/data/catalog.json` lists songs with a confirmed Apple Music link; pending videos such as Heckemeyer Hoodlums, Missouri Dark Knight, Bring Me Back to the '80s, and Livin' on the Faultline are displayed separately. When enabling the database catalog, use the seed at the end of the schema to add missing released songs without overwriting admin edits. Periodically verify store links through ONCE. Do not publish unverified lyrics.
+The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. assets/data/catalog.json lists songs with a confirmed Apple Music link; Heckemeyer Hoodlums is displayed separately. Periodically verify store links through ONCE. Do not publish unverified lyrics.
 
 ## Bootheel Memory Book
 
@@ -39,7 +47,7 @@ The public guestbook is at `/memory-book/`. Apply `supabase/bootheel_memory_book
 
 ## Search discovery
 
-The sitemap lists 17 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
+The sitemap lists 5 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
 
 
 ### Phase two: December 20, 2026

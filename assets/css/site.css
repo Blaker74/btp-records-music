@@ -1494,9 +1494,9 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 }
 .home-page .hh-video-frame iframe { display:block; width:100%; height:100%; border:0; }
 
-.home-page .sikeston-feature { background:#eee0c7; padding:clamp(1.25rem,3vw,2.4rem) 0; border-bottom:1px solid #d1b88c; }
-.home-page .sikeston-release { display:grid; grid-template-columns:minmax(140px,240px) 1fr; align-items:center; gap:clamp(1.1rem,3vw,2.6rem); }
-.home-page .sikeston-release .feature-copy h2 { font-size:clamp(2rem,3.6vw,3.1rem); }
+.home-page .second-feature { background:#eee0c7; padding:clamp(1.25rem,3vw,2.4rem) 0; border-bottom:1px solid #d1b88c; }
+.home-page .second-release { display:grid; grid-template-columns:minmax(140px,240px) 1fr; align-items:center; gap:clamp(1.1rem,3vw,2.6rem); }
+.home-page .second-release .feature-copy h2 { font-size:clamp(2rem,3.6vw,3.1rem); }
 
 @media (max-width:850px) {
   .home-page .hh-grid { grid-template-columns:1fr; grid-template-areas:"text" "video"; }
@@ -1515,11 +1515,11 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
   .home-page .hh-cover { width:min(100%,330px); }
   .home-page .hh-actions { flex-direction:column; align-items:stretch; gap:.6rem; }
   .home-page .hh-actions .button { width:100%; }
-  .home-page .sikeston-release { grid-template-columns:minmax(100px,34%) 1fr; gap:.9rem; align-items:start; }
-  .home-page .sikeston-release .feature-copy h2 { font-size:clamp(1.7rem,6vw,2.2rem); }
-  .home-page .sikeston-release .feature-actions { align-items:stretch; gap:.15rem; }
-  .home-page .sikeston-release .feature-actions a { width:100%; justify-content:center; text-align:center; }
+  .home-page .second-release { grid-template-columns:minmax(100px,34%) 1fr; gap:.9rem; align-items:start; }
+  .home-page .second-release .feature-copy h2 { font-size:clamp(1.7rem,6vw,2.2rem); }
+  .home-page .second-release .feature-actions { align-items:stretch; gap:.15rem; }
+  .home-page .second-release .feature-actions a { width:100%; justify-content:center; text-align:center; }
 }
 @media (max-width:350px) {
-  .home-page .sikeston-release { grid-template-columns:1fr; }
+  .home-page .second-release { grid-template-columns:1fr; }
 }
