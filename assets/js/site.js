@@ -455,91 +455,6 @@
     } catch (_) { /* schema may not be applied yet */ }
   }
 
-  function songCard(song) {
-    const article = document.createElement("article");
-    article.className = "song-card";
-    article.dataset.slug = song.slug;
-    const img = document.createElement("img");
-    img.src = song.artwork_url;
-    if (/^https:\/\/is\d+-ssl\.mzstatic\.com\/.*\/600x600bb\.jpg$/.test(song.artwork_url)) {
-      img.srcset = [240,360,600].map(w => song.artwork_url.replace("600x600bb.jpg", `${w}x${w}bb.jpg`) + ` ${w}w`).join(", ");
-      img.sizes = "(max-width: 350px) 92vw, (max-width: 640px) 31vw, (max-width: 850px) 46vw, (max-width: 1050px) 31vw, 285px";
-    }
-    img.alt = `Cover art for ${song.title} by Blake Pierce`;
-    img.width = 600;
-    img.height = 600;
-    img.loading = "lazy";
-    img.decoding = "async";
-    const body = document.createElement("div");
-    body.className = "body";
-    const h3 = document.createElement("h3");
-    const page = document.createElement("a");
-    page.href = song.page_path || "#sounds";
-    page.textContent = song.title;
-    h3.append(page);
-    const meta = document.createElement("p");
-    meta.className = "meta";
-    meta.textContent = [song.genre || "Country", song.duration_label, song.release_date, song.explicit_flag === "explicit" ? "Explicit" : ""].filter(Boolean).join(" · ");
-    const blurb = document.createElement("p");
-    blurb.className = "blurb";
-    blurb.textContent = song.blurb || "";
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
-    if (song.page_path) {
-      const story = document.createElement("a");
-      story.href = song.page_path;
-      story.textContent = "Song Story / Lyrics";
-      story.className = "story-action";
-      actions.append(story);
-    }
-    const listen = document.createElement("a");
-    listen.href = song.apple_url;
-    listen.target = "_blank";
-    listen.rel = "noopener noreferrer";
-    listen.dataset.appleSong = song.slug;
-    listen.textContent = "Listen on Apple Music";
-    listen.className = "listen-action";
-    actions.prepend(listen);
-    body.append(h3, meta, blurb, actions);
-    article.append(img, body);
-    return article;
-  }
-
-  async function loadCatalog() {
-    const grid = $("song-grid");
-    if (!grid) return;
-    if (!(await schemaReady())) return;
-    try {
-      const songs = await rpc("btp_records_list_songs", {});
-      if (!Array.isArray(songs) || songs.length === 0) return;
-      const existing = new Map();
-      grid.querySelectorAll("[data-slug]").forEach((node) => existing.set(node.dataset.slug, node));
-      const next = document.createDocumentFragment();
-      const removedSlugs = new Set(["nothing-new-under-the-sun", "henrys-girl", "long-live-the-western-king", "dry-your-eyes"]);
-      songs.forEach((song) => {
-        if (!song || !song.slug || !song.apple_url || removedSlugs.has(song.slug)) return;
-        const node = existing.get(song.slug);
-        if (node) {
-          node.hidden = false;
-          next.append(node);
-          existing.delete(song.slug);
-        } else {
-          next.append(songCard(song));
-        }
-      });
-      // Featured videos can precede Apple Music availability. Keep those static cards visible until a verified store link is added.
-      existing.forEach((node) => {
-        if (node.dataset.slug === "heckemeyer-hoodlums" || node.dataset.slug === "missouri-dark-knight" || node.dataset.slug === "bring-me-back-to-the-80s" || node.dataset.slug === "livin-on-the-faultline") next.append(node);
-        else node.hidden = true;
-      });
-      grid.replaceChildren(next);
-      refreshCatalogFilter();
-    } catch (_) { /* keep the static catalog */ }
-  }
-
-  const sikestonPicks = new Set(["sikeston", "feelin-alive-on-i-55", "rain-aint-runnin-us-off", "nobody-to-somebody"]);
-  let catalogCollection = "all";
-
   function normalized(value) {
     return String(value).normalize("NFKD").toLowerCase()
       .replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -554,13 +469,12 @@
     let count = 0;
     cards.forEach(card => {
       const content = normalized(card.textContent + " " + card.dataset.slug);
-      const matches = (catalogCollection !== "sikeston" || sikestonPicks.has(card.dataset.slug))
-        && query.every(word => content.includes(word));
+      const matches = query.every(word => content.includes(word));
       card.hidden = !matches;
       if (matches) count++;
     });
     const result = $("song-count");
-    if (result) result.textContent = count + " of " + cards.length + " songs";
+    if (result) result.textContent = count + " of " + cards.length + (cards.length === 1 ? " song" : " songs");
     const empty = $("catalog-empty");
     if (empty) empty.hidden = count !== 0;
   }
@@ -571,15 +485,6 @@
     if (!tools || !search) return;
     tools.hidden = false;
     search.addEventListener("input", refreshCatalogFilter);
-    tools.querySelectorAll("[data-collection]").forEach(button => {
-      button.addEventListener("click", () => {
-        catalogCollection = button.dataset.collection;
-        tools.querySelectorAll("[data-collection]").forEach(peer => {
-          peer.setAttribute("aria-pressed", String(peer === button));
-        });
-        refreshCatalogFilter();
-      });
-    });
     refreshCatalogFilter();
   }
 
@@ -668,7 +573,6 @@
   startClock();
   startWeather();
   startCounter();
-  loadCatalog();
   bindAppleClicks();
   bindLandmarks();
   trackSongView();
