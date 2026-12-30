@@ -27,7 +27,7 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with one approved song, Heckemeyer Hoodlums, as its main attraction. The public catalog is the static list of cards in the homepage's #song-grid. Older songs retained in the Supabase database are not displayed. /admin/ remains available for the visitor dashboard and Memory Book moderation.
+The homepage ships with two approved songs: Heckemeyer Hoodlums as its main attraction, followed by Breaker Breaker One Nine as Featured #2. The public catalog is the static list of cards in the homepage's #song-grid. Older songs retained in the Supabase database are not displayed. /admin/ remains available for the visitor dashboard and Memory Book moderation.
 
 ### Adding a song
 
@@ -39,7 +39,7 @@ The homepage ships with one approved song, Heckemeyer Hoodlums, as its main attr
 
 ## Catalog synchronization
 
-The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. assets/data/catalog.json lists songs with a confirmed Apple Music link; Heckemeyer Hoodlums is displayed separately. Periodically verify store links through ONCE. Do not publish unverified lyrics.
+The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. assets/data/catalog.json lists songs with a confirmed Apple Music link; Heckemeyer Hoodlums and Breaker Breaker One Nine are displayed separately. Periodically verify store links through ONCE. Do not publish unverified lyrics.
 
 ## Bootheel Memory Book
 
@@ -47,7 +47,7 @@ The public guestbook is at `/memory-book/`. Apply `supabase/bootheel_memory_book
 
 ## Search discovery
 
-The sitemap lists 5 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
+The sitemap lists 6 public canonical pages. Keep their lastmod dates accurate on substantive edits; do not list admin or private content. IndexNow ownership file: `/9ecf74d5340c14e5077429181923ff12.txt`. After publishing changed public URLs, submit them to https://api.indexnow.org/indexnow using the host, key and changed URL list. A successful submission does not guarantee indexing. Do not publish static copies of contributor memories: their approved-only live feed preserves the ability to unpublish them. Use Google Search Console URL Inspection and Bing Webmaster Tools to confirm coverage.
 
 
 ### Phase two: December 20, 2026

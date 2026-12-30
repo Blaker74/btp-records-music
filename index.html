@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,620;0,9..144,700;1,9..144,520&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/img/heckemeyer-hoodlums.webp" imagesrcset="/assets/img/heckemeyer-hoodlums-640.webp 640w, /assets/img/heckemeyer-hoodlums.webp 1024w" imagesizes="(max-width: 850px) 86vw, 440px">
-<link rel="stylesheet" href="/assets/css/site.css?v=20261230-heck">
+<link rel="stylesheet" href="/assets/css/site.css?v=20261230-breaker">
 <link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
 <script type="application/ld+json">
 {
@@ -116,13 +116,19 @@
       "@id": "https://music.blakethomaspierce.com/#sounds",
       "name": "Sounds of Southeast Missouri",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
-      "numberOfItems": 1,
+      "numberOfItems": 2,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Heckemeyer Hoodlums",
           "url": "https://music.blakethomaspierce.com/songs/heckemeyer-hoodlums/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Breaker Breaker One Nine",
+          "url": "https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/"
         }
       ]
     },
@@ -147,6 +153,27 @@
         "https://open.spotify.com/album/3AaHryTDm180iI6WERi3PM",
         "https://beta.once.app/r/4659f40a-19d3-44a4-b039-d22f0ee0342b",
         "https://youtu.be/hdM60zcJZg8"
+      ]
+    },
+    {
+      "@type": "MusicRecording",
+      "@id": "https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/#recording",
+      "name": "Breaker Breaker One Nine",
+      "url": "https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/",
+      "description": "A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is the new BTP Records release from the Missouri Storyteller.",
+      "genre": "Country",
+      "duration": "PT4M46S",
+      "datePublished": "2026-12-30",
+      "inLanguage": "en",
+      "byArtist": {
+        "@id": "https://music.blakethomaspierce.com/#artist"
+      },
+      "publisher": {
+        "@id": "https://music.blakethomaspierce.com/#label"
+      },
+      "image": "https://music.blakethomaspierce.com/assets/img/breaker-breaker-one-nine.webp",
+      "sameAs": [
+        "https://youtu.be/6lmgTKV45H0"
       ]
     },
     {
@@ -175,6 +202,9 @@
         },
         {
           "@id": "https://music.blakethomaspierce.com/songs/heckemeyer-hoodlums/#recording"
+        },
+        {
+          "@id": "https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/#recording"
         }
       ]
     }
@@ -234,29 +264,30 @@
     </div>
   </section>
 
-  <!-- SONG #2 SLOT: insert the second featured song (Breaker Breaker One Nine) here,
-       directly after the Heckemeyer Hoodlums main attraction and before the welcome banner.
-       Uncomment and fill in the following template when ready.
-
+  <!-- SONG #2: Breaker Breaker One Nine -->
   <section class="second-feature" id="second-featured" aria-labelledby="second-feature-title">
     <div class="wrap featured-release second-release">
       <a class="feature-artwork" href="/songs/breaker-breaker-one-nine/" aria-label="Read about Breaker Breaker One Nine">
-        <img class="square-cover" src="COVER_URL" width="600" height="600" alt="Cover art for Breaker Breaker One Nine by Blake Pierce" loading="lazy" decoding="async">
+        <img class="square-cover" src="/assets/img/breaker-breaker-one-nine.webp" srcset="/assets/img/breaker-breaker-one-nine-640.webp 640w, /assets/img/breaker-breaker-one-nine.webp 1024w" sizes="(max-width: 640px) 34vw, 240px" width="1024" height="1024" alt="Breaker Breaker One Nine cover artwork: cream and red lettering on a black background, with Blake Pierce and BTP Records above the title." loading="lazy" decoding="async">
       </a>
       <div class="feature-copy">
-        <p class="kicker">Featured #2</p>
+        <p class="kicker">Featured #2 · New release</p>
         <h2 id="second-feature-title">Breaker Breaker One Nine</h2>
-        <p>SONG_STORY</p>
-        <p class="feature-meta">SONG_DETAILS</p>
+        <p>A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is the new BTP Records release from the Missouri Storyteller.</p>
+        <p class="feature-meta">Blake Thomas Pierce · BTP Records · 4:46 · December 30, 2026</p>
         <div class="feature-actions">
-          <a class="button listen-action" href="YOUTUBE_URL" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Watch on YouTube</a>
+          <a class="button listen-action" href="https://youtu.be/6lmgTKV45H0" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> Listen on YouTube</a>
+          <a class="story-action" href="#breaker-video">Play the full track below</a>
           <a class="story-action" href="/songs/breaker-breaker-one-nine/">Song story / lyrics <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="breaker-home-video" id="breaker-video">
+        <div class="breaker-video-frame">
+          <iframe src="https://www.youtube-nocookie.com/embed/6lmgTKV45H0" title="Breaker Breaker One Nine official audio by Blake Thomas Pierce" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       </div>
     </div>
   </section>
-
-  -->
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-frame">
@@ -394,7 +425,7 @@
     <div class="wrap">
     <div class="section-head">
       <h2 id="sounds-title">Sounds of Southeast Missouri</h2>
-      <p>Watch the official music video or read the story behind the song.</p>
+      <p>Listen to the full tracks or read the story behind each song.</p>
     </div>
     <div class="catalog-tools" id="catalog-tools" hidden>
       <div class="catalog-search">
@@ -417,7 +448,18 @@
           </div>
         </div>
       </article>
-      <!-- SONG #2 CARD SLOT: add a copy of the card above here, after Heckemeyer Hoodlums. Only songs with a static card in this grid are shown. -->
+      <article class="song-card" data-slug="breaker-breaker-one-nine">
+        <img src="/assets/img/breaker-breaker-one-nine-640.webp" srcset="/assets/img/breaker-breaker-one-nine-640.webp 640w, /assets/img/breaker-breaker-one-nine.webp 1024w" sizes="(max-width: 640px) 92vw, 285px" width="640" height="640" alt="Cover art for Breaker Breaker One Nine by Blake Thomas Pierce" loading="lazy" decoding="async">
+        <div class="body">
+          <h3><a href="/songs/breaker-breaker-one-nine/">Breaker Breaker One Nine</a></h3>
+          <p class="meta">Country · 4:46 · December 30, 2026</p>
+          <p class="blurb">A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is the new BTP Records release from the Missouri Storyteller.</p>
+          <div class="card-actions">
+            <a class="listen-action" href="https://youtu.be/6lmgTKV45H0" target="_blank" rel="noopener noreferrer">Listen on YouTube</a>
+            <a class="story-action" href="/songs/breaker-breaker-one-nine/">Song Story / Lyrics</a>
+          </div>
+        </div>
+      </article>
     </div>
     </div>
   </section>

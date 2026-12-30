@@ -19,6 +19,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/breaker-breaker-one-nine.webp</video:thumbnail_loc>
+      <video:title>Breaker Breaker One Nine</video:title>
+      <video:description>A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is the new BTP Records release from the Missouri Storyteller.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/6lmgTKV45H0</video:player_loc>
+      <video:duration>286</video:duration>
+      <video:publication_date>2026-12-30</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://music.blakethomaspierce.com/memory-book/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
