@@ -1427,7 +1427,7 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
   .home-page #hometown .wx-updated,.home-page #hometown .wx-source { margin:0; }
 }
 
-/* Heckemeyer Hoodlums main attraction + Sikeston #2 feature (Dec 22, 2026) */
+/* Unknown in Missouri main attraction and Featured #2 (Dec 31, 2026) */
 .home-page .hh-feature {
   position:relative; isolation:isolate; overflow:hidden; color:#f6ead6;
   background-color:#1b120c;
@@ -1440,7 +1440,7 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 }
 .home-page .hh-feature::before {
   content:""; position:absolute; inset:-8%; z-index:-1; pointer-events:none;
-  background:url("/assets/img/heckemeyer-hoodlums-640.webp") center/cover no-repeat;
+  background:url("/assets/img/unknown-in-missouri-640.webp") center/cover no-repeat;
   filter:blur(38px) saturate(1.15); opacity:.28;
 }
 .home-page .hh-grid {
@@ -1532,3 +1532,5 @@ dialog.drawer::backdrop { background: rgba(24, 14, 8, 0.62); }
 @media (max-width:640px) {
   .breaker-home-video, .song-video { scroll-margin-top:11rem; }
 }
+
+.home-page .hh-kicker .hh-kicker-sep { margin-right:.35em; }

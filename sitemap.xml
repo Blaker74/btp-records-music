@@ -2,31 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://music.blakethomaspierce.com/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://music.blakethomaspierce.com/southeast-missouri-country-storytelling/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://music.blakethomaspierce.com/songs/heckemeyer-hoodlums/</loc>
-    <lastmod>2026-12-30</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://music.blakethomaspierce.com/songs/unknown-in-missouri/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/unknown-in-missouri.webp</video:thumbnail_loc>
+      <video:title>Unknown in Missouri</video:title>
+      <video:description>Unknown in Missouri is an intimate story song from Blake Thomas Pierce, the Missouri Storyteller, and the new release from BTP Records.</video:description>
+      <video:player_loc>https://www.youtube-nocookie.com/embed/JCgddfCcmBQ</video:player_loc>
+      <video:duration>253</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://music.blakethomaspierce.com/songs/breaker-breaker-one-nine/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://music.blakethomaspierce.com/assets/img/breaker-breaker-one-nine.webp</video:thumbnail_loc>
       <video:title>Breaker Breaker One Nine</video:title>
-      <video:description>A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is the new BTP Records release from the Missouri Storyteller.</video:description>
+      <video:description>A trucker song from Blake Thomas Pierce, straight off the CB. Breaker Breaker One Nine is a BTP Records release from the Missouri Storyteller.</video:description>
       <video:player_loc>https://www.youtube-nocookie.com/embed/6lmgTKV45H0</video:player_loc>
       <video:duration>286</video:duration>
       <video:publication_date>2026-12-30</video:publication_date>
@@ -40,6 +48,6 @@
   </url>
   <url>
     <loc>https://music.blakethomaspierce.com/blake-thomas-pierce/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
 </urlset>
