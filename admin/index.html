@@ -3,117 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BTP Records admin</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/rye.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/sourcesans.woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/admin.css">
-<link rel="stylesheet" href="/assets/css/memory-book.css?v=1">
-<link rel="stylesheet" href="/assets/css/rebrand.css?v=1">
+<title>Blake Pierce | Missouri Storyteller</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://blakethomaspierce.com/admin/">
+<meta http-equiv="refresh" content="0;url=https://blakethomaspierce.com/admin/">
+<script>location.replace('https://blakethomaspierce.com/admin/');</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#f6eab7;font-family:Georgia,serif;text-align:center}a{color:#f6eab7}p{padding:24px;font-size:1.2rem}</style>
 </head>
-<body class="admin">
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="brand" href="/">BTP Records <span>Private catalog</span></a>
-  <nav aria-label="Admin">
-    <a href="/">View site</a>
-  </nav>
-</header>
-<main id="main" class="admin-main">
-  <h1>BTP Records</h1>
-  <p>Owner dashboard for music.blakethomaspierce.com. Counts are genuine visits and outbound clicks. They are not Apple Music streams.</p>
-
-  <section class="setup" id="setup">
-    <h2>Setup</h2>
-    <p id="setup-detail">Checking whether the btp_records schema is installed…</p>
-    <p>In the Supabase SQL editor for project <code>bncqcdlzmawlmfworalq</code>, run <code>supabase/btp_records_schema.sql</code>. It creates only the <code>btp_records</code> schema and new <code>btp_records_*</code> functions. It does not change existing public tables.</p>
-    <p>Then allow your sign-in email. Signups are enabled on this project, so being logged in is not enough.</p>
-    <pre>insert into btp_records.admin_allowlist (email)
-values ('you@example.com')
-on conflict (email) do nothing;</pre>
-  </section>
-
-  <p class="status" id="auth-status" role="status"></p>
-  <section id="login-panel" class="login-card">
-    <h2>Sign in</h2>
-    <form id="login">
-      <label>Email
-        <input id="email" name="email" type="email" autocomplete="username" required>
-      </label>
-      <label>Password
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </label>
-      <button id="login-button" type="submit">Sign in</button>
-    </form>
-  </section>
-
-  <section id="dashboard" hidden>
-    <p class="status" id="dash-status" role="status"></p>
-    <button id="logout" type="button" class="secondary">Sign out</button>
-    <section class="block" id="memory-moderation">
-      <h2>Bootheel Memory Book</h2>
-      <p class="note">Review each submission before sharing it publicly. Reject private details, spam, accusations and content the contributor does not own. Approved memories can be unpublished at any time.</p>
-      <label>Show entries <select id="memory-admin-filter"><option value="pending">Awaiting review</option><option value="approved">Published</option><option value="rejected">Not published</option></select></label>
-      <button type="button" id="memory-admin-refresh" class="secondary">Refresh memories</button>
-      <p id="memory-admin-status" role="status"></p>
-      <div id="memory-admin-list"></div>
-      <button type="button" id="memory-admin-more" class="secondary" hidden>Load more</button>
-      <p><a href="/memory-book/" target="_blank" rel="noopener noreferrer">View the public Memory Book</a></p>
-    </section>
-    <div class="stat-grid">
-      <article>
-        <h2>Total visits</h2>
-        <strong id="stat-visits">—</strong>
-        <p>Refresh-deduped, bots excluded.</p>
-      </article>
-      <article>
-        <h2>Unique visitors</h2>
-        <strong id="stat-unique">—</strong>
-        <p>Distinct browsers with a counted visit.</p>
-      </article>
-      <article>
-        <h2>Apple Music outbound clicks</h2>
-        <strong id="stat-apple">—</strong>
-        <p>Clicks that left this site for Apple Music. Not confirmed streams.</p>
-      </article>
-      <article>
-        <h2>Song page views</h2>
-        <strong id="stat-songs">—</strong>
-        <p>Opens of a song story page.</p>
-      </article>
-    </div>
-
-    <section class="block">
-      <h2>Today, this week, this month</h2>
-      <div id="ranges"></div>
-    </section>
-    <section class="block">
-      <h2>Daily visits</h2>
-      <div id="daily"></div>
-    </section>
-    <section class="block">
-      <h2>Top song pages</h2>
-      <div id="top-songs"></div>
-    </section>
-    <section class="block">
-      <h2>Referrers</h2>
-      <div id="referrers"></div>
-    </section>
-    <section class="block">
-      <h2>Regions</h2>
-      <div id="regions"></div>
-    </section>
-
-    <section class="block" id="catalog-manager">
-      <h2>Approved song catalog</h2>
-      <p class="note">Add, edit, reorder, hide, or remove songs here. The homepage loads this list when the schema is installed, and falls back to the eight approved songs built into the homepage when it is not. A new song does not get a lyrics page by itself. Add that page in the repository when the verified lyrics are ready.</p>
-      <div id="catalog"></div>
-    </section>
-  </section>
-</main>
-<script src="/assets/js/admin.js?v=20261219-memory1" defer></script>
+<body>
+<p>This site has moved to <a href="https://blakethomaspierce.com/admin/">blakethomaspierce.com</a>.</p>
 </body>
 </html>
