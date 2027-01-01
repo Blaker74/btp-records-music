@@ -27,19 +27,19 @@ Signups are enabled on the project, so a successful login is not enough. The ema
 
 ## Songs
 
-The homepage ships with two approved songs: Heckemeyer Hoodlums as its main attraction, followed by Breaker Breaker One Nine as Featured #2. The public catalog is the static list of cards in the homepage's #song-grid. Older songs retained in the Supabase database are not displayed. /admin/ remains available for the visitor dashboard and Memory Book moderation.
+The homepage ships with two approved songs: Unknown in Missouri as its main attraction, followed by Breaker Breaker One Nine as Featured #2. The public catalog is the static list of cards in the homepage's #song-grid. Older songs retained in the Supabase database are not displayed. /admin/ remains available for the visitor dashboard and Memory Book moderation.
 
 ### Adding a song
 
-1. Copy songs/heckemeyer-hoodlums/index.html to songs/<slug>/index.html and replace its content, metadata, JSON-LD and body data attribute.
+1. Copy songs/unknown-in-missouri/index.html to songs/<slug>/index.html and replace its content, metadata, JSON-LD and body data attribute.
 2. Add the song's cover and other media under assets/.
-3. In index.html, fill in the commented second-featured template immediately after the Heckemeyer Hoodlums main attraction, and add a card to #song-grid at the commented card slot.
-4. Add the song to the homepage JSON-LD ItemList and update its numberOfItems. Also add it to the storytelling guide's song list and JSON-LD, and to sitemap.xml. The Heckemeyer Hoodlums page has a comment where a "More from the Bootheel" list can be restored.
+3. In index.html, fill in the commented second-featured template immediately after the Unknown in Missouri main attraction, and add a card to #song-grid at the commented card slot.
+4. Add the song to the homepage JSON-LD ItemList and update its numberOfItems. Also add it to the storytelling guide's song list and JSON-LD, and to sitemap.xml. The Unknown in Missouri page has a comment where a "More from the Bootheel" list can be restored.
 5. If the song has a confirmed Apple Music link, add it to assets/data/catalog.json.
 
 ## Catalog synchronization
 
-The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. assets/data/catalog.json lists songs with a confirmed Apple Music link; Heckemeyer Hoodlums and Breaker Breaker One Nine are displayed separately. Periodically verify store links through ONCE. Do not publish unverified lyrics.
+The static homepage, individual song pages, JSON catalog and sitemap must stay in sync. assets/data/catalog.json lists songs with a confirmed Apple Music link; Unknown in Missouri and Breaker Breaker One Nine are displayed separately. Periodically verify store links through ONCE. Do not publish unverified lyrics.
 
 ## Bootheel Memory Book
 
