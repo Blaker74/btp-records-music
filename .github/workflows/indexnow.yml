@@ -17,7 +17,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   notify:
-    if: github.repository == 'Blaker74/btp-records-music' && github.event.repository.visibility == 'public'
+    # music.blakethomaspierce.com now forwards to blakethomaspierce.com; IndexNow is submitted from the BlakeThomasPierce.com repo.
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

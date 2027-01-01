@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin/
 
-Sitemap: https://music.blakethomaspierce.com/sitemap.xml
+Sitemap: https://blakethomaspierce.com/sitemap.xml
